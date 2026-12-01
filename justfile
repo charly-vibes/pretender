@@ -70,6 +70,12 @@ links:
         mkdir -p "docs/src/languages/$name"
         cp "$dir/README.md" "docs/src/languages/$name/index.md"
     done
+    # Same specs copy as docs.yml — this recipe must also work where
+    # docs.yml never ran (fresh CI checkout running the record gates).
+    for dir in openspec/specs/*/; do
+        name=$(basename "$dir")
+        cp "$dir/spec.md" "docs/src/specs/$name.md"
+    done
     sed -i 's|\.\./\.\./\.\./pretender/languages/|../languages/|g' docs/src/specs/*.md
     mdbook build
     python3 scripts/check-links.py
