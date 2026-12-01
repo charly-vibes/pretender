@@ -54,7 +54,16 @@ jobs:
           # which must not clobber the repo checkout
           tar -xzf "$tmp/bd.tgz" -C "$tmp" bd
           sudo mv "$tmp/bd" /usr/local/bin/bd
-      # §4 dogfood: installed tools must run, not just install
+      - name: Install kaya (pinned, GitHub release download)
+        run: |
+          tmp=$(mktemp -d)
+          curl -fsSL https://github.com/charly-vibes/kaya/releases/download/v0.4.1/kaya_0.4.1_linux_amd64.tar.gz -o "$tmp/kaya.tgz"
+          # extract only the binary — the tarball also ships README/LICENSE/CHANGELOG
+          # which must not clobber the repo checkout
+          tar -xzf "$tmp/kaya.tgz" -C "$tmp" kaya
+          sudo mv "$tmp/kaya" /usr/local/bin/kaya
+          kaya --version
+
       - name: Smoke dogfooded tools
         env:
           DO_NOT_TRACK: "1"
@@ -82,6 +91,14 @@ jobs:
         # repo's own source against the committed pretender-baseline.json, so
         # new structural findings fail the PR.
         run: just ci
+
+      # Run the record gates: warn on pull requests, fail on main.
+      # This is the same `just record-check` developers run locally.
+      - name: Run record gates
+        run: |
+          mode=warn
+          if [ "${{ github.event_name }}" = "pull_request" ]; then mode=warn; else mode=fail; fi
+          just record-check "$mode"
 
       - name: Upload binary
         uses: actions/upload-artifact@v7
