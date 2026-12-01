@@ -1,0 +1,972 @@
+{
+  "ok": true,
+  "envelope_version": "0.1",
+  "schema_version": "repo-status.v1",
+  "generated_at": "2026-12-01T21:57:43.527537441+00:00",
+  "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
+  "data": {
+    "feeds": [
+      {
+        "name": "podras",
+        "observed_at": "2026-12-01T21:57:41.905543787+00:00",
+        "staleness": "stale",
+        "payload": {
+          "cli_version": "0.3.1",
+          "data": {
+            "as_of": "2026-12-01",
+            "blocked": [
+              {
+                "age_days": 6,
+                "blocked_by": [
+                  "pretender-vbe8.1"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.5",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "kaya record gates: hooks, CI parity, record-lag"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [
+                  "pretender-vbe8.5"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.6",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "kaya publication: generated dossier in docs + link check"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [
+                  "pretender-vbe8.6"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.7",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement"
+              },
+              {
+                "age_days": 53,
+                "blocked_by": [
+                  "pretender-fqk"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-4cs",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Terminate hanging or noisy external scanners within configured budgets"
+              }
+            ],
+            "curation": {
+              "confirmed_at": null,
+              "updated_at": "2026-11-21T12:36:02.888005599Z"
+            },
+            "focus": [],
+            "generated_at": "2026-12-01T21:57:41.846927402Z",
+            "head_sha": "e00ff90765342eaa6cccef9ad4b1d61541a1063d",
+            "health": {
+              "basis": "signals",
+              "owner": null,
+              "reason": "orphan_commits: 140 commits in the 14-day window link no tracker id or open work-item path: 01ebd135f604c86f595e7feac5417127c02ed17b (chore(beads): file 235/0bj, close 235 (toml migration merged in PR #18); claim nvn); 028b47b84e351399e5f80e4833560ff43f832546 (chore(baseline): prune 4 IDs zeroed by 5zo.3.3 metric-application extraction (76 -> 72)); 05dc955637b00e882815360037dae220631c1fc2 (chore(baseline): prune 2 dead roles rows after 5zo.3.4 split (66 -> 64)); 06c700281771d9cdea8a5fc6452e33d543d972cb (chore(finalize): fmt fallout, archive-move deletions, §8 ticks, baseline refresh); 07d6c7f5ac119fe10e2ad9de1b79c2358e201224 (refactor(5zo.3.1): extract the parser out of engine.rs into parse.rs); 0806bddac38ace838c18f2ce2d6d09abf19e4de4 (refactor(5zo.3.4): extract role resolution into role_resolution.rs); 08473666deb08d41d3b559e18bc9af838c3fff69 (chore(deps): bump toml from 0.8.23 to 1.2.1+spec-1.1.0); 0b6b2dbb3b45ac64b11a3872810998a7446efb71 (chore(release): 0.13.0 — archive fix-rust-params-capture, sync params-metric spec + contract, changelog, version bump); 0e46d2236fc7ccf76032569d96560eececdf8cd1 (chore(wai): handoff for the structural-clarity control surface); 0f3c156d17c569e64934a6492246f2a1d8dd32c6 (chore(wai): close structural-clarity session — v0.13.0 shipped, design-lane queue parked); 13e3e722079f6d4103bc8b3f41e3b6c7b6ba990d (chore(deps): bump regex from 1.12.4 to 1.13.2 (#84)); 1514883a4740dcc1dd4d243c56addb35410e31f4 (docs(wave1): restore the generated/vendor exclusion contract on coupling::analyze; record session handoff); 15394aeb70b75e35e2e3fdc5115fb3249d0a8ca5 (chore(beads): export 0bj claimed); 1621928e00b58382aafb91f244136ad17130c64f (Merge pull request #60 from charly-vibes/chore/epic-control-surface); 16359f7d2fef51b9152f6eeca426062e0a9733c6 (chore(issues): remediate the issue-review findings — reslice to vertical slices); 1c12871cfbfe1f5b5e5491eaea51a4767ab32831 (Merge pull request #57 from charly-vibes/chore/beads-close); 1ea9c7066e41ac683e3719c5b0674325599bbb0f (Merge pull request #94 from charly-vibes/release/0.13.0); 2041233e4b92aa5c03f896e7fde42ce99933c9df (refactor(5zo.34): make genesis_compile_test.rs fully clean — 2 violations to zero); 224b74413d3ae63f232a8ff07021ff8b1a483477 (Merge pull request #65 from charly-vibes/chore/ratchet); 2554f03f9d804ca1f4454c883308e60868241ebd (Merge pull request #55 from charly-vibes/docs/readme-front-door); 27d7bf60c132be52073ca5f010988945c0f69a8f (refactor: complete the role_resolution cutover - drop the roles re-export bridge); 28443c699113e15c3c6ebb1e22dbb8913f24f350 (Merge pull request #66 from charly-vibes/docs/fidelity-proposal); 294cc1fab773986b46ac8b553c1190596106f00a (refactor(5zo.23): make coupling.rs fully clean — 5 violations to zero); 29726c4680d079108d4e60e8c8c1be7fa8646f72 (chore(bd): harden analyzer-fidelity tickets after issue-review); 2a672248c0a5e4b1ef68a5a61f2fcb48d8ce66f9 (refactor(5zo.2.4): extract history/event emission into events.rs); 2bd732fbb4f74e3939ba6a2dff068abf54132eb7 (Merge pull request #69 from charly-vibes/fix/test-name-collision); 2d963252aece6b3dad224c07fa713b96f0106e15 (Merge pull request #61 from charly-vibes/chore/issue-review-remediation); 33d9036cfbd221c4201f370989eb7ff9a0b5b86c (refactor: adopt genesis 0.15 — atomic_write for history events, remote_key for repo_slug, update-check wiring (genesis-mqt, genesis-jxg.3, genesis-2ex)); 34127a6d8c0ec786ed4109db5c6ef7fb496bb429 (chore(openspec): land add-data-model-checks change artifacts; claim jof/t1b/uwz); 37d3d354e607f4e5236563e42f5c261edf8d21eb (Merge pull request #25 from charly-vibes/dependabot/cargo/clap_complete-4.6.11); 399f174efd52fefa16ddea71c99412118e5977ef (fix(ro5): nested-uncaptured-type guard, JS/TS function-valued fields as CodeUnits, docs truthing); 3ab03fb33894f590bef8c3ac4bac979627b3e3f8 (Merge pull request #23 from charly-vibes/dependabot/github_actions/actions/deploy-pages-5); 40f29e94ddf2b7a236ffeb2f8565bb0643166cd4 (chore(whisper): record v0.13.0 release); 42bb520f0fe051b5a0b9f7cfa34073c7ad6ed952 (chore(bd): close 2.4 (events.rs extraction)); 4662304aea79baf1363073f761d6ae47b34c79a9 (docs(readme): apply README front-door standard v0.4 (§5.1)); 46c061151c9e8e2e68bcb3e7705013993827224e (refactor(5zo.2.5): extract the CLI surface from main.rs into cli/); 48aedb179d2eae6dfc00c7142fec8dd538b780e1 (chore(whisper): record 2026-11-21 housekeeping sweep handoff); 48fa47c42756de95abf089a27dd48c72113c2564 (chore(bd): close 2.2/2.3 (check pipeline, init surface) and 4.3 (init/doctor/hooks tests)); 4a6a23a7e38b2e7fc8ab1b0378a15fc896ead65e (fix(spec): align reserved-command/--staged scenarios with shipped behavior); 4af8086b278fde474426806d66d6635fa32a4238 (refactor(5zo.33): make mock_detector.rs fully clean — 2 violations to zero); 5560255dd9c7fe0e600e0869c5b18cf4bd1b36e2 (Merge pull request #56 from charly-vibes/fix/openspec-spec-hygiene); 5693b069b5c1defb322b50f1ce991f0013a09359 (chore(bd): review verdict recorded; .29.rev/ek26/.29 closed; pilot close-guard assignee gap noted for 5zo.22); 5a10b3f6a0d0b1a02d200c63a2d2f6cd044db611 (Merge pull request #24 from charly-vibes/dependabot/github_actions/extractions/setup-just-4); 5b848e9b496d1df40827b28481f0f1522f54f3bf (Merge pull request #68 from charly-vibes/design/language-registry); 5cfdbc239f6e0079f3b97594b039421eba0ec9c5 (chore(bd): close 3.2/3.3 (mutation parsing + metric application landed)); 5e4d991943597750cc8e25d62f60f679a776a6a3 (feat(dogfood): gate this repo's own source in CI); 5fb698719804fd0687ebeb7c2f54d747825c6280 (AFK batch: x078/c60/6tyf/yn0j/srwr — smell weights reach ABC, contract bindings, genesis pin, beads lint, mutation defaults (#93)); 60daa4aa2ef90ad35205b6549733a27ed326076b (refactor(5zo.3.3): extract metric application into metric_application.rs); 62264b8d5942ceb2f15e11c1dab5ab7d8bdc4978 (feat: declarative language registry (948q) (#70)); 6574a63cc7a8b865af76f30e56065f5b125a149c (refactor(5zo.4.2): move report-format tests to report_format_test.rs); 657e22d1f972c948b172d436c1322edb19b8d2c0 (docs(5zo.16,5zo.22): structural standard in CONTRIBUTING + reviewer-bead wiring); 6646d9bfb49f3a9ad525324c426472b8118d9914 (chore(bd): file registry implementation children (948q, fvo9)); 670cf72a137c388cb56e25265f2e3b613c03eb6f (chore(openspec): archive add-data-model-checks; contract pins for 12 new scenarios); 6dd57d89db7addc172a507a770af22672111fabd (chore(bd): close 2.5 (cli surface) - container 5zo.2 complete); 74c1bb90c9bffed900a20f992073000d1e5c45c0 (docs(languages): add julia/r adapter pages, fix shipped-language count (1v8k.13) (#76)); 7849d2473ca57c1cc5b437cac08bc19eafd5187b (feat(python): match arms and comprehension filters as branches (1v8k.2, 1v8k.3) (#77)); 78d52a1f0d33ea754479e45120a0587cf9354996 (test+docs: python forms assert-guard (1v8k.4), language README unsupported sections (1v8k.14), types fixture (1v8k.12) (#80)); 79fb00a4253200ed3b3431eeb3f8e738076019f4 (refactor(5zo.2.3): extract init command surface into init/ modules); 7aba106ac9bdcd8e0dc4f1f18ac93b6f886e84cd (refactor(5zo.3.2): split mutation tool-report parsing out of mutation.rs); 81d349c553a4512be359a99fd985d18ad5d679d1 (Merge pull request #54 from charly-vibes/feat/add-data-model-checks); 83c12ec8ac1ef5fd7db9e5bbdfd81ddac587347e (chore(whisper): handoff note — afk-batch-1 wave shipped via PR #93); 8420368f49d1664e4557d6c1a169d6107a27f7be (chore(epic): adopt the RO5U control surface; file the language-registry epic); 8422132efb60c2918b95260e9a94b230eb5b8b76 (fix(5zo.3.2): repair stale-binary miss - mutation.rs unwraps); 85e0a8c8bd3b885eaacd86132625679ab0c434c9 (Merge pull request #41 from charly-vibes/dependabot/cargo/serde_json-1.0.151); 87d7662358651b063921ff7e1f94f721cb4189ff (chore(baseline): adopt new structural findings from data_model + adapter tests); 87e7ca2012864970b77f5416fd63d2d4e4c5ce10 (feat(adapters+wiring): type captures for 11 languages; data-model checks wired into check pipeline); 88d8d1668dbbcc8ab81950134ee2b8ae1a9f70ef (fix(feedback): parse Cargo.toml as document under toml 1.x); 8929af6daaa81ec5897cded24980a3db12c80ed6 (chore(beads): file audit tickets 31im (lcom_hs never computed) + srwr (mutation paths default)); 8959f4f9c11fe189327cbfbf8a791ad0e0ad5b83 (chore(bd): close 4.4 (cli_test split complete - 4.1..4.4 chain done)); 8a5a9a70bba5b360deec50f1ea8e8979e99f885a (chore(baseline): restore 4 rows over-pruned by .2.2 (main.rs run runners still live until .2.3-.2.5; violation_findings move incomplete)); 8c8278b8a54258aff0e3e7cc2b62a66b4765cc4e (refactor(5zo.2.1): extract the report writers from main.rs into report/); 8d618ef8d794f7c0c0b2ae434383766dedea6318 (feat(checks): data_model checks + rust/go type captures (tasks §4, §6.1)); 90434964f5464503a0053f1c9fb9d71c795d8399 (chore(fmt): canonicalize formatting repo-wide; keep gate invariants green); 9514c9e0fd6ab5a0c03e741b66ea5960d2dfffac (build: add lib target so round-trip tests can move into tests/); 992ecc72433a18bd0518ff3687ecd0ecd826a3c0 (Merge pull request #22 from charly-vibes/dependabot/cargo/tree-sitter-c-0.24.2); 994415059ee5c698f75b5a59f31042480b34f746 (chore(bd): slice 5zo.15 ratchet into file-disjoint containers R1-R8); 9a3ec68f69d10056a8f335c76998c1762c3dfb7f (feat(clojure): per-clause cond/case/condp branches, recur, catch-per-clause (1v8k.6 slice + 1v8k.11) (#74)); 9ca92b44a2e14dae3e558c15f5e6bfb17ceb4f6f (build(deps): drop git2 for genesis::git 0.14 queries); a66dc201639c88b1ff36f4cc94c6d714c2d76f8c (fix(ci): fetch full history so the governance monotonicity gate can resolve origin/main); a6b6744e4ac84791e922c8456fa4da4430a55487 (refactor(5zo.27): make duplication.rs fully clean — 3 violations to zero); a719929340d56ef7f3f9b87c050f024c55b19e7a (chore(beads): issue-review remediation — fix kaya files metadata, re-anchor stale tickets, add gates/lanes/estimates, split 43iw, reclaim uwz); a924c0cdf6df45e8ee25d8d7abed7a13291c4e8c (refactor(5zo.29): make mutability_metrics.rs fully clean — 3 violations to zero); a98705c033f74b7433fb5610b9a46714578291f9 (Merge pull request #59 from charly-vibes/feat/dogfood-gate-in-ci); ada8c78cd23a48f7573afdab2354940c3f6ae0eb (chore(deps): bump tree-sitter-c from 0.23.4 to 0.24.2); ae38c8562172c977858d01e0d581743df49fe83a (chore(review): address foundation review findings); b09ed24024a58ebe0b14f014477d9f76b999dd36 (wai: design the declarative language registry (b5us.2)); b1262cde74d8da564283a3c3e954f31d964337c0 (docs(metrics): post-wave-1 snapshot — ledger 164->149, four files gate-clean, golden lock live); b1749b51004add645c004fb7cff7a3321ccda3fe (docs(finalize): coverage matrix, tasks ticked §1–§7, CHANGELOG + configuration rows (§6.7, §8.3–8.4)); b1f5c00a16f3d64b7cb739b373ba565b53afff3a (chore(whisper): repo-slot durable lessons — capture anchoring, espectacular semantics); b62b4baf0184cd45e974a155e838a559eed0f61d (chore(bd): close language-registry epic b5us and its planning children (#72)); b841e72d98790af30ae08633533004a995f15912 (Merge pull request #64 from charly-vibes/chore/wave3); b9ef852276c1ad77c508f100a2f8444a6c996bf7 (chore(beads): close 7j6q/d927/os48 — landed via PR #92); ba066b99f7399452cc5a722ec500a87cb542800b (chore(beads): record dogfood-wiring follow-ups (hook binary, CI artifact)); bd751e178c10c5f50c90046c9e8e7b24a855d0d7 (chore(finalize): fmt fallout, archive-move deletions, uwz calibration tooling, §8 tasks ticked); be13b72ff0dd4ee3432b58e0a80bab06e871f9c0 (chore(bd): file beads-store lint gate; amend gv5 with determinism-gate contract); bee3add15ea9687aaecbba953fabea108e02e08c (chore(deps): bump clap_complete from 4.6.11 to 4.6.12 (#87)); bfe2900044e728e89df169da9d51258e92f2664e (Merge pull request #21 from charly-vibes/dependabot/cargo/clap-4.6.7); c0963f47f401aee2a3db15d1b3345af3dfe9b3dd (refactor(5zo.4.3): move init/doctor/hooks tests to init_test target); c45e337fc18c925ca14f61c0af95999dfad53341 (Merge main into setup-just bump (fresh CI base)); c4b01d778d8e90e827e32f79099764bffb27ba50 (chore(deps): bump anyhow from 1.0.104 to 1.0.105 (#85)); c567dcdfb7e9f62ec021b66d0c37729496b95710 (feat(model): TypeDefinition entity, @type.* captures, violation line, data-model config keys); c8f27d2f9c6e3b2e69f4d50159c82dc77687589b (Merge pull request #20 from charly-vibes/dependabot/github_actions/dtolnay/rust-toolchain-1.120); c9e89e0e710f4dfeaacb689e84ad0c55209a7996 (docs(wai): post-wave-3 metrics snapshot and filled session-end handoff); d0b3731825f028fcc1214b6aea51491eedae22df (chore(beads): issue-review r2 remediation — retag k33c/31im to design, cross-ref genesis-xxx, files+re-anchor); d2b34abd0582c606f5b6ea7724cea99dc1cf14fa (Merge pull request #18 from charly-vibes/dependabot/cargo/toml-1.1.6spec-1.1.0); d35659b0564096acf2e601dad872f4e6de19f557 (feat(clojure): deftest units, is-family assertions, record/type methods (1v8k.8) + engine predicate guard (krou) (#78)); d4358d56338bc34286fed3ef313efede65fa8a83 (feat(5zo.20): golden behavior corpus locks the analyzer's findings output); d6e2ce6547058401aa5b8ce56e68c451bb753895 (Merge pull request #58 from charly-vibes/chore/session-notes); d74a73a919d7c5ffdd90c5ca00aca85edf6c3e7b (chore(wai): session handoff for the dogfood gate + structural-clarity epic); d77638cfbb9788afaa1d5691bbff45eb34afc928 (feat(clojure): multi-arity defn as one unit per arity (1v8k.5) (#79)); d77afe6b9d71129d32b95bbe64181a7bcac628d8 (wai: research the language-dispatch surface (b5us.1)); d7dbb27b93ad1a9a8751020ddfedc1b1721159fa (test: disambiguate unsupported_language_empty name collision); dabff6a8bc48d33d58797d9d956f44f9fb77cba3 (chore(bd): claim wave-3 tickets (containers .2/.3/.4 children + .29 .16 .22)); de7ca870c193113889ce85da674c84c3836fd041 (chore(wai): session close - analyzer-fidelity epic complete, structural-clarity pending resume (#82)); dfa5701d35cce23ccb7a34a13216d79f010b2808 (chore(bd): add analyzer-fidelity epic for Python and Clojure adapters); e00ff90765342eaa6cccef9ad4b1d61541a1063d (feat(release): attach wild contract bundle to releases (bd wild-wdr)); e09cad1f6fff22b91541f4c1380eb543d5481493 (Merge pull request #67 from charly-vibes/research/language-registry); e1661fdd32c5b161f8b2fca9699117dde4c59f7f (chore(review): address Wave2Review findings); e5d5cc206ce3895d6a8a03cc88814220266a2750 (Merge main into rust-toolchain bump (fresh CI base)); e7b2252e07ee4790c0a2ce26cb8b544f1c805150 (feat(5zo foundation): governance gates, dogfood-red, trust-blocker fixes, ledger prune); e822e67cf42d2317014e731b8d94d735a1d22cb6 (fix(ci): pin rust-toolchain to 1.100 — Dependabot's 1.120 does not exist); e84dac7a7a499864f3855d5e30044bf511512f86 (chore(bd): close 3.4 (role resolution split); engine chain .3.1-.3.4 complete); e8b30dcffcbe83982c21e2ffb8bcc6eb4de615b0 (chore(release): v0.12.0 (#83)); e96f2aef9689051081524e0479156c2ebf7d2abf (chore(bd): close analyzer-fidelity epic 1v8k and all children (#81)); ea02b7efb10540b19c1562639abe1c3ba00a38a4 (refactor(5zo.4.1): split check-command tests out of cli_test.rs into check_test); ea132c3d32e236cf8ac4c1514b15b4e32e517958 (feat(clojure): model nesting via branch-body wrap (1v8k.7) (#75)); ed7ac6e077aa786741ef8f670787ac600a7b020d (docs(wai): post-ratchet snapshot and filled session-end handoff (5zo.15 complete)); ee5abf6bbd71e88dfdbbc83bd3c13dad7874e931 (openspec: file close-python-clojure-fidelity (1v8k.1)); ef33d5573e8ebd3ddf2ffef0422967142bbee6ae (chore(beads): export triage tickets for gh #89-#91 + genesis pin bump (gh #51)); efd33ee68d66a3ebc7cfb6b60efc832c4ad5f81e (chore(bd): add R8 (toml flip) blocked-by R1-R7); efe42705a66bd2453030b31491588895be5b65f7 (chore(bd): claim foundation + trust-blocker tickets for autonomous implementation); f179c095847f8453a82857bc08f93c9504cfd75d (fix: gh #89/#91 CLI bugs + explain coupling docs (gh #90 part) (#92)); f2aa13f222bc1cb09c99d5ac0b7325002ed14f47 (Merge pull request #62 from charly-vibes/chore/pre-refactor-anchor); f964ed008595f6c9322dd7eef1b41222fcc051f2 (refactor(5zo.4.4): move tooling tests to tooling_test target; delete cli_test.rs); fa5f802129e3da2895babefdfc118b9444de770e (Merge pull request #63 from charly-vibes/chore/wave2); fab2292f18cc1d18d727117220242ab4ca71a0ce (refactor(5zo.3.2b): extract type-definition building into type_definitions.rs); fb155af2b8bb0473d8d5f82d50fcbc8091ff7f03 (refactor: delete dead adapters, derive extension sets from the registry (fvo9) (#71)); fccf61c73e5f1c9ba38770d6cdaf8900e4475f41 (chore(bd): close 5zo.16 and 5zo.22 (landed in 657e22d)); fda8bb66c39eb8defdcd5f3efa314a60b2c94b26 (chore(anchor): pre-refactor snapshot for structural-clarity + session handoff notes); fda9aec4f7701c54efc4c075b706f1f551b5ebd5 (fix(spec): re-anchor reserved-command scenario on plugins; archive fix-cli-spec-drift); spec_change_without_bead: openspec changes link no tracker id: `adopt-genesis` changed 10 days ago, `update-app-threshold-defaults` changed 10 days ago",
+              "signals": [
+                {
+                  "kind": "orphan_commits",
+                  "reason": "140 commits in the 14-day window link no tracker id or open work-item path: 01ebd135f604c86f595e7feac5417127c02ed17b (chore(beads): file 235/0bj, close 235 (toml migration merged in PR #18); claim nvn); 028b47b84e351399e5f80e4833560ff43f832546 (chore(baseline): prune 4 IDs zeroed by 5zo.3.3 metric-application extraction (76 -> 72)); 05dc955637b00e882815360037dae220631c1fc2 (chore(baseline): prune 2 dead roles rows after 5zo.3.4 split (66 -> 64)); 06c700281771d9cdea8a5fc6452e33d543d972cb (chore(finalize): fmt fallout, archive-move deletions, §8 ticks, baseline refresh); 07d6c7f5ac119fe10e2ad9de1b79c2358e201224 (refactor(5zo.3.1): extract the parser out of engine.rs into parse.rs); 0806bddac38ace838c18f2ce2d6d09abf19e4de4 (refactor(5zo.3.4): extract role resolution into role_resolution.rs); 08473666deb08d41d3b559e18bc9af838c3fff69 (chore(deps): bump toml from 0.8.23 to 1.2.1+spec-1.1.0); 0b6b2dbb3b45ac64b11a3872810998a7446efb71 (chore(release): 0.13.0 — archive fix-rust-params-capture, sync params-metric spec + contract, changelog, version bump); 0e46d2236fc7ccf76032569d96560eececdf8cd1 (chore(wai): handoff for the structural-clarity control surface); 0f3c156d17c569e64934a6492246f2a1d8dd32c6 (chore(wai): close structural-clarity session — v0.13.0 shipped, design-lane queue parked); 13e3e722079f6d4103bc8b3f41e3b6c7b6ba990d (chore(deps): bump regex from 1.12.4 to 1.13.2 (#84)); 1514883a4740dcc1dd4d243c56addb35410e31f4 (docs(wave1): restore the generated/vendor exclusion contract on coupling::analyze; record session handoff); 15394aeb70b75e35e2e3fdc5115fb3249d0a8ca5 (chore(beads): export 0bj claimed); 1621928e00b58382aafb91f244136ad17130c64f (Merge pull request #60 from charly-vibes/chore/epic-control-surface); 16359f7d2fef51b9152f6eeca426062e0a9733c6 (chore(issues): remediate the issue-review findings — reslice to vertical slices); 1c12871cfbfe1f5b5e5491eaea51a4767ab32831 (Merge pull request #57 from charly-vibes/chore/beads-close); 1ea9c7066e41ac683e3719c5b0674325599bbb0f (Merge pull request #94 from charly-vibes/release/0.13.0); 2041233e4b92aa5c03f896e7fde42ce99933c9df (refactor(5zo.34): make genesis_compile_test.rs fully clean — 2 violations to zero); 224b74413d3ae63f232a8ff07021ff8b1a483477 (Merge pull request #65 from charly-vibes/chore/ratchet); 2554f03f9d804ca1f4454c883308e60868241ebd (Merge pull request #55 from charly-vibes/docs/readme-front-door); 27d7bf60c132be52073ca5f010988945c0f69a8f (refactor: complete the role_resolution cutover - drop the roles re-export bridge); 28443c699113e15c3c6ebb1e22dbb8913f24f350 (Merge pull request #66 from charly-vibes/docs/fidelity-proposal); 294cc1fab773986b46ac8b553c1190596106f00a (refactor(5zo.23): make coupling.rs fully clean — 5 violations to zero); 29726c4680d079108d4e60e8c8c1be7fa8646f72 (chore(bd): harden analyzer-fidelity tickets after issue-review); 2a672248c0a5e4b1ef68a5a61f2fcb48d8ce66f9 (refactor(5zo.2.4): extract history/event emission into events.rs); 2bd732fbb4f74e3939ba6a2dff068abf54132eb7 (Merge pull request #69 from charly-vibes/fix/test-name-collision); 2d963252aece6b3dad224c07fa713b96f0106e15 (Merge pull request #61 from charly-vibes/chore/issue-review-remediation); 33d9036cfbd221c4201f370989eb7ff9a0b5b86c (refactor: adopt genesis 0.15 — atomic_write for history events, remote_key for repo_slug, update-check wiring (genesis-mqt, genesis-jxg.3, genesis-2ex)); 34127a6d8c0ec786ed4109db5c6ef7fb496bb429 (chore(openspec): land add-data-model-checks change artifacts; claim jof/t1b/uwz); 37d3d354e607f4e5236563e42f5c261edf8d21eb (Merge pull request #25 from charly-vibes/dependabot/cargo/clap_complete-4.6.11); 399f174efd52fefa16ddea71c99412118e5977ef (fix(ro5): nested-uncaptured-type guard, JS/TS function-valued fields as CodeUnits, docs truthing); 3ab03fb33894f590bef8c3ac4bac979627b3e3f8 (Merge pull request #23 from charly-vibes/dependabot/github_actions/actions/deploy-pages-5); 40f29e94ddf2b7a236ffeb2f8565bb0643166cd4 (chore(whisper): record v0.13.0 release); 42bb520f0fe051b5a0b9f7cfa34073c7ad6ed952 (chore(bd): close 2.4 (events.rs extraction)); 4662304aea79baf1363073f761d6ae47b34c79a9 (docs(readme): apply README front-door standard v0.4 (§5.1)); 46c061151c9e8e2e68bcb3e7705013993827224e (refactor(5zo.2.5): extract the CLI surface from main.rs into cli/); 48aedb179d2eae6dfc00c7142fec8dd538b780e1 (chore(whisper): record 2026-11-21 housekeeping sweep handoff); 48fa47c42756de95abf089a27dd48c72113c2564 (chore(bd): close 2.2/2.3 (check pipeline, init surface) and 4.3 (init/doctor/hooks tests)); 4a6a23a7e38b2e7fc8ab1b0378a15fc896ead65e (fix(spec): align reserved-command/--staged scenarios with shipped behavior); 4af8086b278fde474426806d66d6635fa32a4238 (refactor(5zo.33): make mock_detector.rs fully clean — 2 violations to zero); 5560255dd9c7fe0e600e0869c5b18cf4bd1b36e2 (Merge pull request #56 from charly-vibes/fix/openspec-spec-hygiene); 5693b069b5c1defb322b50f1ce991f0013a09359 (chore(bd): review verdict recorded; .29.rev/ek26/.29 closed; pilot close-guard assignee gap noted for 5zo.22); 5a10b3f6a0d0b1a02d200c63a2d2f6cd044db611 (Merge pull request #24 from charly-vibes/dependabot/github_actions/extractions/setup-just-4); 5b848e9b496d1df40827b28481f0f1522f54f3bf (Merge pull request #68 from charly-vibes/design/language-registry); 5cfdbc239f6e0079f3b97594b039421eba0ec9c5 (chore(bd): close 3.2/3.3 (mutation parsing + metric application landed)); 5e4d991943597750cc8e25d62f60f679a776a6a3 (feat(dogfood): gate this repo's own source in CI); 5fb698719804fd0687ebeb7c2f54d747825c6280 (AFK batch: x078/c60/6tyf/yn0j/srwr — smell weights reach ABC, contract bindings, genesis pin, beads lint, mutation defaults (#93)); 60daa4aa2ef90ad35205b6549733a27ed326076b (refactor(5zo.3.3): extract metric application into metric_application.rs); 62264b8d5942ceb2f15e11c1dab5ab7d8bdc4978 (feat: declarative language registry (948q) (#70)); 6574a63cc7a8b865af76f30e56065f5b125a149c (refactor(5zo.4.2): move report-format tests to report_format_test.rs); 657e22d1f972c948b172d436c1322edb19b8d2c0 (docs(5zo.16,5zo.22): structural standard in CONTRIBUTING + reviewer-bead wiring); 6646d9bfb49f3a9ad525324c426472b8118d9914 (chore(bd): file registry implementation children (948q, fvo9)); 670cf72a137c388cb56e25265f2e3b613c03eb6f (chore(openspec): archive add-data-model-checks; contract pins for 12 new scenarios); 6dd57d89db7addc172a507a770af22672111fabd (chore(bd): close 2.5 (cli surface) - container 5zo.2 complete); 74c1bb90c9bffed900a20f992073000d1e5c45c0 (docs(languages): add julia/r adapter pages, fix shipped-language count (1v8k.13) (#76)); 7849d2473ca57c1cc5b437cac08bc19eafd5187b (feat(python): match arms and comprehension filters as branches (1v8k.2, 1v8k.3) (#77)); 78d52a1f0d33ea754479e45120a0587cf9354996 (test+docs: python forms assert-guard (1v8k.4), language README unsupported sections (1v8k.14), types fixture (1v8k.12) (#80)); 79fb00a4253200ed3b3431eeb3f8e738076019f4 (refactor(5zo.2.3): extract init command surface into init/ modules); 7aba106ac9bdcd8e0dc4f1f18ac93b6f886e84cd (refactor(5zo.3.2): split mutation tool-report parsing out of mutation.rs); 81d349c553a4512be359a99fd985d18ad5d679d1 (Merge pull request #54 from charly-vibes/feat/add-data-model-checks); 83c12ec8ac1ef5fd7db9e5bbdfd81ddac587347e (chore(whisper): handoff note — afk-batch-1 wave shipped via PR #93); 8420368f49d1664e4557d6c1a169d6107a27f7be (chore(epic): adopt the RO5U control surface; file the language-registry epic); 8422132efb60c2918b95260e9a94b230eb5b8b76 (fix(5zo.3.2): repair stale-binary miss - mutation.rs unwraps); 85e0a8c8bd3b885eaacd86132625679ab0c434c9 (Merge pull request #41 from charly-vibes/dependabot/cargo/serde_json-1.0.151); 87d7662358651b063921ff7e1f94f721cb4189ff (chore(baseline): adopt new structural findings from data_model + adapter tests); 87e7ca2012864970b77f5416fd63d2d4e4c5ce10 (feat(adapters+wiring): type captures for 11 languages; data-model checks wired into check pipeline); 88d8d1668dbbcc8ab81950134ee2b8ae1a9f70ef (fix(feedback): parse Cargo.toml as document under toml 1.x); 8929af6daaa81ec5897cded24980a3db12c80ed6 (chore(beads): file audit tickets 31im (lcom_hs never computed) + srwr (mutation paths default)); 8959f4f9c11fe189327cbfbf8a791ad0e0ad5b83 (chore(bd): close 4.4 (cli_test split complete - 4.1..4.4 chain done)); 8a5a9a70bba5b360deec50f1ea8e8979e99f885a (chore(baseline): restore 4 rows over-pruned by .2.2 (main.rs run runners still live until .2.3-.2.5; violation_findings move incomplete)); 8c8278b8a54258aff0e3e7cc2b62a66b4765cc4e (refactor(5zo.2.1): extract the report writers from main.rs into report/); 8d618ef8d794f7c0c0b2ae434383766dedea6318 (feat(checks): data_model checks + rust/go type captures (tasks §4, §6.1)); 90434964f5464503a0053f1c9fb9d71c795d8399 (chore(fmt): canonicalize formatting repo-wide; keep gate invariants green); 9514c9e0fd6ab5a0c03e741b66ea5960d2dfffac (build: add lib target so round-trip tests can move into tests/); 992ecc72433a18bd0518ff3687ecd0ecd826a3c0 (Merge pull request #22 from charly-vibes/dependabot/cargo/tree-sitter-c-0.24.2); 994415059ee5c698f75b5a59f31042480b34f746 (chore(bd): slice 5zo.15 ratchet into file-disjoint containers R1-R8); 9a3ec68f69d10056a8f335c76998c1762c3dfb7f (feat(clojure): per-clause cond/case/condp branches, recur, catch-per-clause (1v8k.6 slice + 1v8k.11) (#74)); 9ca92b44a2e14dae3e558c15f5e6bfb17ceb4f6f (build(deps): drop git2 for genesis::git 0.14 queries); a66dc201639c88b1ff36f4cc94c6d714c2d76f8c (fix(ci): fetch full history so the governance monotonicity gate can resolve origin/main); a6b6744e4ac84791e922c8456fa4da4430a55487 (refactor(5zo.27): make duplication.rs fully clean — 3 violations to zero); a719929340d56ef7f3f9b87c050f024c55b19e7a (chore(beads): issue-review remediation — fix kaya files metadata, re-anchor stale tickets, add gates/lanes/estimates, split 43iw, reclaim uwz); a924c0cdf6df45e8ee25d8d7abed7a13291c4e8c (refactor(5zo.29): make mutability_metrics.rs fully clean — 3 violations to zero); a98705c033f74b7433fb5610b9a46714578291f9 (Merge pull request #59 from charly-vibes/feat/dogfood-gate-in-ci); ada8c78cd23a48f7573afdab2354940c3f6ae0eb (chore(deps): bump tree-sitter-c from 0.23.4 to 0.24.2); ae38c8562172c977858d01e0d581743df49fe83a (chore(review): address foundation review findings); b09ed24024a58ebe0b14f014477d9f76b999dd36 (wai: design the declarative language registry (b5us.2)); b1262cde74d8da564283a3c3e954f31d964337c0 (docs(metrics): post-wave-1 snapshot — ledger 164->149, four files gate-clean, golden lock live); b1749b51004add645c004fb7cff7a3321ccda3fe (docs(finalize): coverage matrix, tasks ticked §1–§7, CHANGELOG + configuration rows (§6.7, §8.3–8.4)); b1f5c00a16f3d64b7cb739b373ba565b53afff3a (chore(whisper): repo-slot durable lessons — capture anchoring, espectacular semantics); b62b4baf0184cd45e974a155e838a559eed0f61d (chore(bd): close language-registry epic b5us and its planning children (#72)); b841e72d98790af30ae08633533004a995f15912 (Merge pull request #64 from charly-vibes/chore/wave3); b9ef852276c1ad77c508f100a2f8444a6c996bf7 (chore(beads): close 7j6q/d927/os48 — landed via PR #92); ba066b99f7399452cc5a722ec500a87cb542800b (chore(beads): record dogfood-wiring follow-ups (hook binary, CI artifact)); bd751e178c10c5f50c90046c9e8e7b24a855d0d7 (chore(finalize): fmt fallout, archive-move deletions, uwz calibration tooling, §8 tasks ticked); be13b72ff0dd4ee3432b58e0a80bab06e871f9c0 (chore(bd): file beads-store lint gate; amend gv5 with determinism-gate contract); bee3add15ea9687aaecbba953fabea108e02e08c (chore(deps): bump clap_complete from 4.6.11 to 4.6.12 (#87)); bfe2900044e728e89df169da9d51258e92f2664e (Merge pull request #21 from charly-vibes/dependabot/cargo/clap-4.6.7); c0963f47f401aee2a3db15d1b3345af3dfe9b3dd (refactor(5zo.4.3): move init/doctor/hooks tests to init_test target); c45e337fc18c925ca14f61c0af95999dfad53341 (Merge main into setup-just bump (fresh CI base)); c4b01d778d8e90e827e32f79099764bffb27ba50 (chore(deps): bump anyhow from 1.0.104 to 1.0.105 (#85)); c567dcdfb7e9f62ec021b66d0c37729496b95710 (feat(model): TypeDefinition entity, @type.* captures, violation line, data-model config keys); c8f27d2f9c6e3b2e69f4d50159c82dc77687589b (Merge pull request #20 from charly-vibes/dependabot/github_actions/dtolnay/rust-toolchain-1.120); c9e89e0e710f4dfeaacb689e84ad0c55209a7996 (docs(wai): post-wave-3 metrics snapshot and filled session-end handoff); d0b3731825f028fcc1214b6aea51491eedae22df (chore(beads): issue-review r2 remediation — retag k33c/31im to design, cross-ref genesis-xxx, files+re-anchor); d2b34abd0582c606f5b6ea7724cea99dc1cf14fa (Merge pull request #18 from charly-vibes/dependabot/cargo/toml-1.1.6spec-1.1.0); d35659b0564096acf2e601dad872f4e6de19f557 (feat(clojure): deftest units, is-family assertions, record/type methods (1v8k.8) + engine predicate guard (krou) (#78)); d4358d56338bc34286fed3ef313efede65fa8a83 (feat(5zo.20): golden behavior corpus locks the analyzer's findings output); d6e2ce6547058401aa5b8ce56e68c451bb753895 (Merge pull request #58 from charly-vibes/chore/session-notes); d74a73a919d7c5ffdd90c5ca00aca85edf6c3e7b (chore(wai): session handoff for the dogfood gate + structural-clarity epic); d77638cfbb9788afaa1d5691bbff45eb34afc928 (feat(clojure): multi-arity defn as one unit per arity (1v8k.5) (#79)); d77afe6b9d71129d32b95bbe64181a7bcac628d8 (wai: research the language-dispatch surface (b5us.1)); d7dbb27b93ad1a9a8751020ddfedc1b1721159fa (test: disambiguate unsupported_language_empty name collision); dabff6a8bc48d33d58797d9d956f44f9fb77cba3 (chore(bd): claim wave-3 tickets (containers .2/.3/.4 children + .29 .16 .22)); de7ca870c193113889ce85da674c84c3836fd041 (chore(wai): session close - analyzer-fidelity epic complete, structural-clarity pending resume (#82)); dfa5701d35cce23ccb7a34a13216d79f010b2808 (chore(bd): add analyzer-fidelity epic for Python and Clojure adapters); e00ff90765342eaa6cccef9ad4b1d61541a1063d (feat(release): attach wild contract bundle to releases (bd wild-wdr)); e09cad1f6fff22b91541f4c1380eb543d5481493 (Merge pull request #67 from charly-vibes/research/language-registry); e1661fdd32c5b161f8b2fca9699117dde4c59f7f (chore(review): address Wave2Review findings); e5d5cc206ce3895d6a8a03cc88814220266a2750 (Merge main into rust-toolchain bump (fresh CI base)); e7b2252e07ee4790c0a2ce26cb8b544f1c805150 (feat(5zo foundation): governance gates, dogfood-red, trust-blocker fixes, ledger prune); e822e67cf42d2317014e731b8d94d735a1d22cb6 (fix(ci): pin rust-toolchain to 1.100 — Dependabot's 1.120 does not exist); e84dac7a7a499864f3855d5e30044bf511512f86 (chore(bd): close 3.4 (role resolution split); engine chain .3.1-.3.4 complete); e8b30dcffcbe83982c21e2ffb8bcc6eb4de615b0 (chore(release): v0.12.0 (#83)); e96f2aef9689051081524e0479156c2ebf7d2abf (chore(bd): close analyzer-fidelity epic 1v8k and all children (#81)); ea02b7efb10540b19c1562639abe1c3ba00a38a4 (refactor(5zo.4.1): split check-command tests out of cli_test.rs into check_test); ea132c3d32e236cf8ac4c1514b15b4e32e517958 (feat(clojure): model nesting via branch-body wrap (1v8k.7) (#75)); ed7ac6e077aa786741ef8f670787ac600a7b020d (docs(wai): post-ratchet snapshot and filled session-end handoff (5zo.15 complete)); ee5abf6bbd71e88dfdbbc83bd3c13dad7874e931 (openspec: file close-python-clojure-fidelity (1v8k.1)); ef33d5573e8ebd3ddf2ffef0422967142bbee6ae (chore(beads): export triage tickets for gh #89-#91 + genesis pin bump (gh #51)); efd33ee68d66a3ebc7cfb6b60efc832c4ad5f81e (chore(bd): add R8 (toml flip) blocked-by R1-R7); efe42705a66bd2453030b31491588895be5b65f7 (chore(bd): claim foundation + trust-blocker tickets for autonomous implementation); f179c095847f8453a82857bc08f93c9504cfd75d (fix: gh #89/#91 CLI bugs + explain coupling docs (gh #90 part) (#92)); f2aa13f222bc1cb09c99d5ac0b7325002ed14f47 (Merge pull request #62 from charly-vibes/chore/pre-refactor-anchor); f964ed008595f6c9322dd7eef1b41222fcc051f2 (refactor(5zo.4.4): move tooling tests to tooling_test target; delete cli_test.rs); fa5f802129e3da2895babefdfc118b9444de770e (Merge pull request #63 from charly-vibes/chore/wave2); fab2292f18cc1d18d727117220242ab4ca71a0ce (refactor(5zo.3.2b): extract type-definition building into type_definitions.rs); fb155af2b8bb0473d8d5f82d50fcbc8091ff7f03 (refactor: delete dead adapters, derive extension sets from the registry (fvo9) (#71)); fccf61c73e5f1c9ba38770d6cdaf8900e4475f41 (chore(bd): close 5zo.16 and 5zo.22 (landed in 657e22d)); fda8bb66c39eb8defdcd5f3efa314a60b2c94b26 (chore(anchor): pre-refactor snapshot for structural-clarity + session handoff notes); fda9aec4f7701c54efc4c075b706f1f551b5ebd5 (fix(spec): re-anchor reserved-command scenario on plugins; archive fix-cli-spec-drift)"
+                },
+                {
+                  "kind": "spec_change_without_bead",
+                  "reason": "openspec changes link no tracker id: `adopt-genesis` changed 10 days ago, `update-app-threshold-defaults` changed 10 days ago"
+                }
+              ],
+              "status": "amber"
+            },
+            "in_flight": [
+              {
+                "age_days": 6,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-vbe8",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Adopt kaya: research record as the single source of truth"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.1",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [
+                  "pretender-vbe8.1"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.5",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "kaya record gates: hooks, CI parity, record-lag"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [
+                  "pretender-vbe8.5"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.6",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "kaya publication: generated dossier in docs + link check"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [
+                  "pretender-vbe8.6"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.7",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement"
+              },
+              {
+                "age_days": 4,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-31im",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "[audit] lcom_hs_max accepted and spec-required but never computed — silent no-op for every language"
+              },
+              {
+                "age_days": 4,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-43iw",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "[gh#90] [thresholds.coupling] silently a no-op for Python: no import captures outside Rust, explain lacks coupling docs"
+              },
+              {
+                "age_days": 53,
+                "blocked_by": [
+                  "pretender-fqk"
+                ],
+                "confirmed_at": null,
+                "id": "pretender-4cs",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Terminate hanging or noisy external scanners within configured budgets"
+              },
+              {
+                "age_days": 53,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-fqk",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Distinguish external scanner failures from clean quality results"
+              },
+              {
+                "age_days": 4,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-k33c",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "MAJOR: adopt ErrorRecord::new (genesis 0.14) — capture stderr message in feedback records"
+              },
+              {
+                "age_days": 46,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-2uv",
+                "priority": 3,
+                "reason": null,
+                "status": "open",
+                "title": "openspec 1.x upgrade blocked: 10 validation failures under @fission-ai/openspec@1.14.2"
+              },
+              {
+                "age_days": 72,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-dj5",
+                "priority": 3,
+                "reason": null,
+                "status": "open",
+                "title": "Convert gate-blocked findings into bd issues so fixes enter the work queue"
+              },
+              {
+                "age_days": 12,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-uwz",
+                "priority": 3,
+                "reason": null,
+                "status": "open",
+                "title": "Calibrate excessive-field default via OSS corpus distribution"
+              }
+            ],
+            "needs_retriage": [],
+            "next": [
+              {
+                "age_days": 6,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-vbe8",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Adopt kaya: research record as the single source of truth"
+              },
+              {
+                "age_days": 6,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-vbe8.1",
+                "priority": 1,
+                "reason": null,
+                "status": "open",
+                "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally"
+              },
+              {
+                "age_days": 4,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-31im",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "[audit] lcom_hs_max accepted and spec-required but never computed — silent no-op for every language"
+              },
+              {
+                "age_days": 4,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-43iw",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "[gh#90] [thresholds.coupling] silently a no-op for Python: no import captures outside Rust, explain lacks coupling docs"
+              },
+              {
+                "age_days": 53,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "pretender-fqk",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Distinguish external scanner failures from clean quality results"
+              }
+            ],
+            "parked": [],
+            "purpose_lite": null,
+            "recent": [
+              {
+                "committed_at": "2026-11-27T22:31:13Z",
+                "outcome": null,
+                "sha": "e00ff90765342eaa6cccef9ad4b1d61541a1063d",
+                "subject": "feat(release): attach wild contract bundle to releases (bd wild-wdr)"
+              },
+              {
+                "committed_at": "2026-11-27T21:13:22Z",
+                "outcome": null,
+                "sha": "a9b0354e24308ed0ab063a9892aaf29677b2e4d3",
+                "subject": "fix(heuristics): four gate gaps from sad fleet adoption (pretender-jg9y)"
+              },
+              {
+                "committed_at": "2026-11-27T18:48:28Z",
+                "outcome": null,
+                "sha": "e4cc3a7ec42bb035cc07a7b51c2bad32269ad152",
+                "subject": "fix(dogfood): split diff_base_files and genesis compile tests to satisfy gate (pretender-ua7h)"
+              },
+              {
+                "committed_at": "2026-11-27T17:54:23Z",
+                "outcome": null,
+                "sha": "33d9036cfbd221c4201f370989eb7ff9a0b5b86c",
+                "subject": "refactor: adopt genesis 0.15 — atomic_write for history events, remote_key for repo_slug, update-check wiring (genesis-mqt, genesis-jxg.3, genesis-2ex)"
+              },
+              {
+                "committed_at": "2026-11-27T15:28:15Z",
+                "outcome": null,
+                "sha": "0f3c156d17c569e64934a6492246f2a1d8dd32c6",
+                "subject": "chore(wai): close structural-clarity session — v0.13.0 shipped, design-lane queue parked"
+              }
+            ],
+            "schema_version": "brief.v1",
+            "source_hash": "69362c9521a9e7c7008a4440386dd6177df3e5f6c67510f81835c33b041b5165",
+            "sources": [
+              {
+                "detail": null,
+                "name": "beads",
+                "observed_at": "2026-11-27T21:13:28Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "git",
+                "observed_at": "2026-11-27T22:31:13Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "openspec",
+                "observed_at": "2026-11-27T14:42:45.198801953Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "whisper",
+                "observed_at": "2026-11-25T17:53:47Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "curation",
+                "observed_at": "2026-11-21T12:36:02.888005599Z",
+                "staleness": "fresh",
+                "status": "present"
+              }
+            ],
+            "truncation": {
+              "applied": true,
+              "omitted_counts": {
+                "next": 4,
+                "recent": 195
+              }
+            },
+            "warnings": []
+          },
+          "envelope_kind": "ok",
+          "envelope_version": "0.1",
+          "hints": [],
+          "meta": {
+            "duration_ms": 0,
+            "request_id": null,
+            "tx": null
+          },
+          "ok": true,
+          "warnings": []
+        }
+      },
+      {
+        "name": "bd",
+        "observed_at": "2026-12-01T21:57:42.790795490+00:00",
+        "staleness": "fresh",
+        "payload": [
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-25T17:09:31Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-25T17:09:33Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8.6",
+                "issue_id": "pretender-vbe8.7",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-11-25T17:09:31Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8",
+                "issue_id": "pretender-vbe8.7",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Part of pretender-vbe8 (adopt kaya), blocked-by the publication child. Outcome: kaya pinned per fleet convention; duplicate hand-maintained docs retired.\n\n## Steps\n\n1. Pin `kaya = \"0.4.1\"` in `versions.ddl.toml` (§4 convention: installs pinned, never `latest`).\n2. Take the bootstrap child's inventory: enumerate hand-maintained docs duplicating ledger projections; retire or replace each with generated output. Every inventory item gets an explicit disposition (retired / kept with reason).\n3. Point the repo README/docs at the record workflow.\n\n## Must gate\n\n`versions.ddl.toml` contains the pin; inventory list fully dispositioned (zero unexamined duplicates).\n\n## Meter\n\n- `ddl doctor` / repo conformance check passes with the pin\n- disposition list complete in this ticket\n\n## Anti-goals\n\n- No `latest` installs.\n- No retiring docs that carry non-record content without migrating it first.\n",
+            "estimated_minutes": 30,
+            "id": "pretender-vbe8.7",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:s"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "versions.ddl.toml",
+                "docs/",
+                "README.md"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "pretender-vbe8",
+            "priority": 1,
+            "status": "open",
+            "title": "kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement",
+            "updated_at": "2026-11-27T14:01:59Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-25T17:09:30Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-25T17:09:32Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8.5",
+                "issue_id": "pretender-vbe8.6",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-11-25T17:09:30Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8",
+                "issue_id": "pretender-vbe8.6",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 1,
+            "description": "Part of pretender-vbe8 (adopt kaya), blocked-by the gates child. Outcome: generated research dossier in this repo's docs, built from the ledger.\n\n## Steps\n\n1. `kaya publish` output lands in docs/ under the document taxonomy (research map, brief, understanding, overview — pattern: charly-vibes/kaya docs/src @ v0.4.1).\n2. Link check walks the generated tree (pattern: charly-vibes/kaya scripts/check-links.py @ v0.4.1).\n3. The repo's existing docs build includes the generated pages.\n\n## Must gate\n\nDocs build succeeds with generated pages present; link check exits 0.\n\n## Meter\n\n- clean-tree `kaya build` twice → identical `.kaya/build-state.json` `content_hash` (digest-stable)\n- generated files are build outputs, not tracked hand-edits\n\n## Anti-goals\n\n- No hand-edits to generated files.\n- No per-repo renderer forks.\n",
+            "estimated_minutes": 60,
+            "id": "pretender-vbe8.6",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "docs/",
+                ".kaya/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "pretender-vbe8",
+            "priority": 1,
+            "status": "open",
+            "title": "kaya publication: generated dossier in docs + link check",
+            "updated_at": "2026-11-27T14:01:58Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-25T17:09:29Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-25T17:09:29Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8",
+                "issue_id": "pretender-vbe8.5",
+                "metadata": "{}",
+                "type": "parent-child"
+              },
+              {
+                "created_at": "2026-11-25T17:09:31Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8.1",
+                "issue_id": "pretender-vbe8.5",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 1,
+            "description": "Part of pretender-vbe8 (adopt kaya), blocked-by the bootstrap child. Outcome: the ledger stays in sync mechanically — `kaya check` green in CI.\n\n## Steps\n\n1. Record gates as pre-commit/pre-push hooks using this repo's existing hook manager (lefthook / ddl gates — follow repo convention, no new mechanism).\n2. CI: `kaya check` step + `record-lag` bound 60 commits (pattern: charly-vibes/kaya scripts/record-lag.py @ v0.4.1). Scheduled snapshot workflow must `git pull --rebase` then push in a retry loop — a bare cron `git push` raced interactive pushes in the kaya repo and forced two rebases during its v0.3.0.\n3. Regression suite: this repo's existing pipeline (its `just ci` / ci.yml) stays green with the gates added.\n\n## Must gate\n\nCI green with `kaya check` + `record-lag` active; corrupting the ledger (delete an event, rebuild stale) fails the gate.\n\n## Meter\n\n- two consecutive green CI runs on the gate PR\n- a deliberately stale ledger fails `record-lag` (negative test)\n\n## Anti-goals\n\n- No bypass env vars or path exclusions that silence the gate.\n- No scheduled push without the rebase-retry loop.\n",
+            "estimated_minutes": 60,
+            "id": "pretender-vbe8.5",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "justfile",
+                ".github/workflows/ci.yml",
+                ".github/workflows/record.yml",
+                "lefthook.yml"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "pretender-vbe8",
+            "priority": 1,
+            "status": "open",
+            "title": "kaya record gates: hooks, CI parity, record-lag",
+            "updated_at": "2026-11-27T14:01:58Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-25T17:07:05Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-25T17:07:05Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-vbe8",
+                "issue_id": "pretender-vbe8.1",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 1,
+            "description": "Part of pretender-vbe8 (adopt kaya). Thin vertical slice: when this closes, the repo's research record exists as a kaya ledger and `kaya check` is green locally.\n\n## Steps\n\n1. Inventory the surfaces kaya will import — `openspec/changes/`, `.wai/projects/pretender/`, `docs/`, plus anything repo-specific. Some may not exist; adapt the import set to what is present, never force.\n2. `kaya init`; seed the model from the inventory: Question -investigates-> Experiment, Hypothesis -predicts-> Experiment, Model -realizes-> Hypothesis; Sources pinned `path@commit` (pattern: charly-vibes/kaya `.kaya/seeds/*.jsonl` @ v0.4.1).\n3. Wire the capture recipe: `kaya import wai` + `kaya import git` (exclude `chore(record):` commits) + `kaya build`, serialized under `.kaya/capture.lock`, skipped on dirty tree (pattern: charly-vibes/kaya justfile:record-capture @ v0.4.1).\n4. Import, build, commit `.kaya/ledger.jsonl`.\n\n## Must gate\n\n`kaya check` exits 0 on the committed record.\n\n## Meter\n\n- `kaya check`\n- every step-1 inventoried surface path appears as a Source event in the ledger (grep ledger / `kaya status`)\n\n## Anti-goals\n\n- No seed-only ledger that skips importing a surface the inventory found.\n- No hand-edited projections (generated docs are build outputs).\n\n## Lane\n\nDesign/HITL: which Question/Hypothesis/Experiment define this repo is a judgment call — confirm the seed model with charly before committing the ledger.\n",
+            "estimated_minutes": 90,
+            "id": "pretender-vbe8.1",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "design"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "justfile",
+                ".kaya/"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "pretender-vbe8",
+            "priority": 1,
+            "status": "open",
+            "title": "Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally",
+            "updated_at": "2026-11-27T14:01:58Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-25T16:54:08Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "## Why\n\nkaya compiles the artifacts a repo already produces (openspec changes, wai designs, git history) into an append-only event ledger (`.kaya/ledger.jsonl`, schema `kaya.event/v0`) and generates human-owned docs as projections (research map, brief, understanding, overview, handoff). Adopting it makes this repo's research/design/decision record event-sourced and verifiable instead of hand-maintained. Reference implementation: charly-vibes/kaya, dogfooded on itself since v0.1.0; all recipe/pattern citations below are pinned to tag **v0.4.1**.\n\n## Children (execute in order; each child is a closed ticket + commit boundary)\n\n1. pretender-vbe8.1 — Bootstrap: inventory, seed, capture recipe, `kaya check` green locally\n2. pretender-vbe8.5 — Gates: hooks, CI parity, record-lag (blocked-by pretender-vbe8.1)\n3. pretender-vbe8.6 — Publication: generated dossier in docs + link check (blocked-by pretender-vbe8.5)\n4. pretender-vbe8.7 — SSOT cutover: `versions.ddl.toml` pin + duplicate-doc retirement (blocked-by pretender-vbe8.6)\n\nThis epic is a decomposition container (complexity:xl): never claim it whole — claim a child.\n\n## Must gates (epic exit criteria)\n\n- `kaya check` green locally and in CI; `.kaya/ledger.jsonl` committed.\n- Idempotence meter: clean-tree `kaya build` twice → identical `.kaya/build-state.json` `content_hash`.\n- `record-lag` green at bound 60 commits (pattern: charly-vibes/kaya scripts/record-lag.py @ v0.4.1).\n- Coverage meter (the SSOT claim): every surface from the child-1 inventory (`openspec/changes/`, `.wai/projects/pretender/` where present) appears as a Source event; the inventory is fully dispositioned in child 4.\n- Scheduled snapshot workflow yields to interactive pushes: `git pull --rebase` + retry (lesson from the kaya repo: a bare cron `git push` forced two rebases during its v0.3.0).\n",
+            "id": "pretender-vbe8",
+            "issue_type": "epic",
+            "labels": [
+              "complexity:xl"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "versions.ddl.toml",
+                "justfile",
+                ".github/workflows/ci.yml"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 1,
+            "status": "open",
+            "title": "Adopt kaya: research record as the single source of truth",
+            "updated_at": "2026-11-27T14:01:57Z"
+          },
+          {
+            "acceptance_criteria": "Either (a) LCOM-HS computed per spec for class-based languages with round-trip fixtures + SARIF rule pretender/lcom-hs emitted, or (b) an openspec proposal removing lcom_hs_max/LCOM-HS and the config key rejected as unknown; whichever lands, pretender explain lcom_hs (or removal) and the spec agree; just ci green.",
+            "comment_count": 0,
+            "created_at": "2026-11-27T13:57:24Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Class-of-gh#90 sweep finding (2026-11-27). thresholds.rs parses and validates lcom_hs_max (0-100) and coupling.rs is_enabled() uses it only to decide whether coupling analysis runs at all (coupling.rs:226); no LCOM-HS is ever computed for ANY language — no field-access analysis exists in the codebase. Meanwhile the DEPLOYED spec (openspec add-coupling-and-cohesion-metrics, archived in v0.12.0, strict-valid) requires: 'The system SHALL compute Ce, Ca, CBO, and LCOM-HS per module... LCOM-HS SHALL be computed for class-based languages only (Java, C++, C#, Python classes, Rust impl blocks); for non-OOP modules, LCOM = 0 and no LCOM finding is emitted', with a 'LCOM-HS computed from field access' scenario and SARIF rule ID pretender/lcom-hs. Same silent no-op shape as gh#90, but it contradicts a strict-valid deployed spec. Resolution needs a decision: implement per-class field-access analysis per spec, or amend the spec (openspec proposal) and stop advertising lcom_hs_max. Either way explain must not overstate current behavior.",
+            "estimated_minutes": 30,
+            "id": "pretender-31im",
+            "issue_type": "task",
+            "labels": [
+              "branch:main",
+              "complexity:l",
+              "design"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "pretender/src/coupling.rs",
+                "openspec/specs/"
+              ]
+            },
+            "notes": "Review round 2 (2026-11-27): retagged design — the implement-vs-amend-spec resolution is a governance decision (openspec), not afk work. Estimate covers the decision + proposal direction; the chosen path gets an afk implementation child.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "[audit] lcom_hs_max accepted and spec-required but never computed — silent no-op for every language",
+            "updated_at": "2026-11-27T14:01:57Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T13:25:43Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "## Finding (genesis shared-module review 2026-11-27, genesis-xxx split)\n\npretender/pretender/src/main.rs:148-154 constructs `ErrorRecord` field-by-field (and deliberately bypasses ErrorSink's scratch — \"only records argv = [tool_name]\", main.rs:126-154). When genesis publishes the `message` field (0.14.0, breaking — see genesis-xxx), the literal stops compiling AND pretender captures no message, so `## Error` renders empty.\n\n## Change\n\n- Replace the struct literal with `genesis::feedback::ErrorRecord::new(...)` (+ `..Default::default()` if fields grow).\n- Capture the error message at the hand-rolled record site so the `## Error` section is non-empty.\n- Depends on genesis 0.14.0 (genesis-xxx); pin/upgrade accordingly.\n\n## Acceptance\n\n[ ] compiles against genesis 0.14.0\n[ ] feedback issue body shows a real error message for a forced fault\n",
+            "estimated_minutes": 30,
+            "external_ref": "genesis-xxx",
+            "id": "pretender-k33c",
+            "issue_type": "task",
+            "labels": [
+              "complexity:s",
+              "design"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "pretender/src/main.rs"
+              ]
+            },
+            "notes": "Review round 2 (2026-11-27): retagged design — genesis 0.14.0 (genesis-xxx) does not exist yet, so an afk run would fail at compile. Re-tag afk and schedule only once genesis-xxx lands upstream.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "MAJOR: adopt ErrorRecord::new (genesis 0.14) — capture stderr message in feedback records",
+            "updated_at": "2026-11-27T14:01:56Z"
+          },
+          {
+            "acceptance_criteria": "Python import captures land via an openspec proposal (strict-valid) with round-trip fixtures exercising Ce/Ca/CBO on an in-project Python import graph; [thresholds.coupling] configured for a language without coupling support fails loudly (non-zero + explicit message) instead of a silent no-op; explain covers coupling/ce/ca/cbo/lcom; no SARIF schema change.",
+            "comment_count": 0,
+            "created_at": "2026-11-27T13:08:01Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "External report (GH #90, akielbowicz, pretender 0.12.0). GROUNDED on three independent gaps: (1) only pretender/languages/rust/metrics.scm captures imports — python/metrics.scm has none, so Module.imports is empty for Python and coupling::analyze (pretender/src/coupling.rs) builds an edge-free graph: Ce/Ca/CBO all 0, LCOM never emitted, no findings, exit 0. (2) explain.rs CATALOG has no coupling/ce/ca/cbo/lcom entries → 'unknown metric: coupling'. (3) config/thresholds.rs accepts [thresholds.coupling] unconditionally. Fix options per issue: implement Python import captures (preferred, aligns with analyzer-fidelity work) or fail loudly when coupling thresholds are configured for an unsupported language; also add coupling entries to the explain CATALOG. NOTE: adding supported metric behavior for a language likely warrants an openspec proposal per repo constraints.",
+            "estimated_minutes": 120,
+            "external_ref": "gh-90",
+            "id": "pretender-43iw",
+            "issue_type": "task",
+            "labels": [
+              "branch:main",
+              "complexity:l",
+              "design"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "pretender/languages/python/metrics.scm",
+                "pretender/src/parse/pending.rs",
+                "pretender/src/coupling.rs",
+                "pretender/src/config/thresholds.rs"
+              ]
+            },
+            "notes": "Scope narrowed 2026-11-27 (issue review): explain-catalog documentation split into its own slice (gh#90 part); this ticket keeps Python import captures (openspec proposal required) + loud-fail on unsupported coupling thresholds.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "[gh#90] [thresholds.coupling] silently a no-op for Python: no import captures outside Rust, explain lacks coupling docs",
+            "updated_at": "2026-11-27T14:01:59Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-10-09T21:11:56Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-10-09T21:11:56Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-fqk",
+                "issue_id": "pretender-4cs",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "## Parent\nSecurity evaluation 2026-10-09, SEC-02; parent workspace charly/reports/security-2026-10-09.md (report commit 2a09a4c). Evidence below is self-contained for this repository.\n\n## What to build\nTerminate hanging or noisy external scanners within configured budgets. This slice delivers one observable protection from input through execution/storage to user-facing diagnostics.\n\n**Evidence / baseline:** External scanner output() has no timeout or captured-output bound.\n\n**Lane:** DESIGN. **Complexity:** L.\nDesign/security invariants must be settled before implementation; use OpenSpec where required by the repository. This ticket authorizes remediation planning, not an unreviewed protocol break.\n\n**Files / Systems:**\n- `pretender/src/external_plugin.rs`\n- `pretender/src/config.rs`\n\n## Verifiable Value Claim\n**Must:** 0 violations of the acceptance criteria across all positive and negative fixtures below.\n**Meter:** `cargo test --locked`. Any new meter script named here is a required implementation deliverable, not an existing passing check. Add explicit regression assertions for every criterion; an empty suite is not a pass.\n**Baseline:** External scanner output() has no timeout or captured-output bound.\n**Regression suite:** cargo test --locked\n\n## Acceptance Criteria\n- [ ] Set numeric timeout and output-byte limits and include the applicable limit in errors.\n- [ ] Hanging child and descendant fixture exits within deadline plus one second; no descendants remain.\n- [ ] Oversize stdout/stderr produces a scanner failure without unbounded buffering.\n- [ ] Propagate timeout and output-limit failures through the scanner-failure contract.\n- [ ] Add failing regression fixtures first, demonstrate red then green, and retain existing regression coverage.\n- [ ] New source files open with Purpose / Responsibilities / Rationale; contract-changing edits update Rationale.\n\n## Blocked by\npretender-fqk\n\n## Workflow and anti-goals\nTDD: write the failing test before implementation. Tidy First: keep behavior-preserving cleanup in a separate commit/ticket; do not combine unrelated refactoring with the fix.\nDo not remove, skip or weaken assertions to obtain green results. Do not introduce unrelated dependencies or lockfile churn. Any verifier/sandbox dependency needs explicit design justification. Do not break public interfaces, output contracts or installation behavior beyond the approved security transition. Do not use real credentials or mutate live releases in tests. Do not infer a known vulnerability or live remote policy from a local snapshot.\n",
+            "estimated_minutes": 90,
+            "id": "pretender-4cs",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "design",
+              "security",
+              "security-eval-2026-10-09"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "pretender/src/external_plugin.rs",
+                "pretender/src/config.rs"
+              ],
+              "security_finding": "SEC-02",
+              "source_report_commit": "2a09a4c"
+            },
+            "notes": "Issue-review 2026-11-19 acceptance criterion: file-header — pretender/src/external_plugin.rs currently lacks a Purpose/Responsibilities/Rationale header (config.rs shows the repo convention); add or update it as part of this slice.\nCo-modification: pretender/src/config.rs also claimed by pretender-fqk and pretender-6tt — keep edits additive, rebase early.\nRe-validated at 71a5ac0 (2026-11-27): external_plugin/loader.rs:103 still runs scanners with no timeout and no captured-output bound (std Command::output()). Evidence current; re-anchored.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Terminate hanging or noisy external scanners within configured budgets",
+            "updated_at": "2026-11-27T14:02:00Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-10-09T21:11:55Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 1,
+            "description": "## Parent\nSecurity evaluation 2026-10-09, SEC-02; parent workspace charly/reports/security-2026-10-09.md (report commit 2a09a4c). Evidence below is self-contained for this repository.\n\n## What to build\nDistinguish external scanner failures from clean quality results. This slice delivers one observable protection from input through execution/storage to user-facing diagnostics.\n\n**Evidence / baseline:** invoke_plugin ignores exit status; invalid JSON parses as no findings; empty command vectors are indexed. Plugins come from user configuration, not automatically from repository TOML.\n\n**Lane:** DESIGN. **Complexity:** L.\nDesign/security invariants must be settled before implementation; use OpenSpec where required by the repository. This ticket authorizes remediation planning, not an unreviewed protocol break.\n\n**Files / Systems:**\n- `pretender/src/external_plugin.rs`\n- `pretender/src/main.rs`\n- `pretender/src/config.rs`\n\n## Verifiable Value Claim\n**Must:** 0 violations of the acceptance criteria across all positive and negative fixtures below.\n**Meter:** `cargo test --locked`. Any new meter script named here is a required implementation deliverable, not an existing passing check. Add explicit regression assertions for every criterion; an empty suite is not a pass.\n**Baseline:** invoke_plugin ignores exit status; invalid JSON parses as no findings; empty command vectors are indexed. Plugins come from user configuration, not automatically from repository TOML.\n**Regression suite:** cargo test --locked\n\n## Acceptance Criteria\n- [ ] Nonzero exit, invalid JSON and empty command configuration produce three explicit scanner-failure outcomes, never a clean result or panic.\n- [ ] Required scanner failure produces a failing gate exit status; optional scanner failure remains visible and separately typed.\n- [ ] Valid zero-findings output remains a successful scan; valid findings still map to their files.\n- [ ] Approve required/optional defaults and output compatibility before implementation; preserve SARIF consumers.\n- [ ] Add failing regression fixtures first, demonstrate red then green, and retain existing regression coverage.\n- [ ] New source files open with Purpose / Responsibilities / Rationale; contract-changing edits update Rationale.\n\n## Blocked by\nNone. DESIGN work may start; implementation waits for the documented design/approval required by repository policy.\n\n## Workflow and anti-goals\nTDD: write the failing test before implementation. Tidy First: keep behavior-preserving cleanup in a separate commit/ticket; do not combine unrelated refactoring with the fix.\nDo not remove, skip or weaken assertions to obtain green results. Do not introduce unrelated dependencies or lockfile churn. Any verifier/sandbox dependency needs explicit design justification. Do not break public interfaces, output contracts or installation behavior beyond the approved security transition. Do not use real credentials or mutate live releases in tests. Do not infer a known vulnerability or live remote policy from a local snapshot.\n",
+            "estimated_minutes": 90,
+            "id": "pretender-fqk",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "design",
+              "security",
+              "security-eval-2026-10-09"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "pretender/src/external_plugin.rs",
+                "pretender/src/main.rs",
+                "pretender/src/config.rs"
+              ],
+              "security_finding": "SEC-02",
+              "source_report_commit": "2a09a4c"
+            },
+            "notes": "Issue-review 2026-11-19 acceptance criterion: file-header — pretender/src/external_plugin.rs lacks a Purpose/Responsibilities/Rationale header; add or update it as part of this slice.\nCo-modification: pretender/src/config.rs also claimed by pretender-4cs and pretender-6tt — keep edits additive, rebase early.\nRe-validated at 71a5ac0 (2026-11-27): invoke_plugin moved to external_plugin/loader.rs:103 and still ignores cmd exit status (uses .output(), checks only launch failure), no timeout, stdout-only, no captured-output bound. Evidence current; re-anchored.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Distinguish external scanner failures from clean quality results",
+            "updated_at": "2026-11-27T14:02:00Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-19T17:46:25Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Default excessive_fields_max=10 in add-data-model-checks is a provisional policy choice with no ecosystem precedent (documented defaults: pylint too-many-instance-attributes=7, PMD TooManyFields=15, SonarQube S1820=20, NDepend=15; no tool ships 10 — see ~/cotorreo/raw/data-model-checks-survey/ 13-provider survey 2026-11-18, zai transcript Q1 recommendation). Experiment: run the excessive_fields rule over a fixed OSS corpus at thresholds 7/10/15/20/25, report per-language finding-count distributions, then either pin a calibrated default (via openspec proposal) or keep 10 with recorded rationale. Related: rule-id chosen to keep field counting separate from responsibility detection (survey chatgpt §8.2/8.3).",
+            "estimated_minutes": 90,
+            "id": "pretender-uwz",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "design"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "openspec/changes/add-data-model-checks/design.md"
+              ]
+            },
+            "notes": "Meter (defined): corpus manifest (repo list + licenses + fetch script) is this ticket's first deliverable; runner `just calibrate-fields --thresholds 7,10,15,20,25` emits a per-language finding-count distribution table per threshold. Sign-off: pinning a default is a HITL decision via openspec proposal (design lane).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "Calibrate excessive-field default via OSS corpus distribution",
+            "updated_at": "2026-11-27T14:02:01Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-10-16T14:36:58Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Sweep (2026-10-16): `openspec validate --all --strict` with @fission-ai/openspec@1.14.2 (latest) fails where the globally-installed 0.19.0 passes — the org-wide upgrade to openspec 1.x is blocked on this repo's corpus.\n\n**Status:** Totals: 6 passed, 10 failed (16 items) (0.19 passes)\n**Failing items:** change/add-coupling-and-cohesion-metrics,change/add-doctor-command,change/add-test-duration-check,change/add-unwrap-density-check,change/adopt-genesis,[ERROR] cli-and-config/spec.md: MODIFIED \"Output Formats\" omits scenario(s) the current spec still has: \"JSON report is emitted\", \"SARIF validates\". The modified block has 1 scenario; the current spec has 2 scenarios. It adds 1 scenario not in the current spec: \"check emits shared envelope\". Copy the omitted scenarios into the MODIFIED block (a MODIFIED requirement replaces the whole block, so archive refuses to drop them).,[ERROR] cli-and-config/spec.md: MODIFIED \"Init Command\" omits scenario(s) the current spec still has: \"Non-interactive creates config\", \"Interactive init can install hook and workflow\". The modified block has 1 scenario; the current spec has 2 scenarios. It adds 1 scenario not in the current spec: \"init injects managed blocks\". Copy the omitted scenarios into the MODIFIED block (a MODIFIED requirement replaces the whole block, so archive refuses to drop them).,spec/cli-and-config,spec/cli-core,spec/config,spec/universal-code-model,change/update-min-assertions-scope\n**Failure classes:** placeholder-Purpose delta-omits-scenarios long-requirement-text\n\nContext: global install is `npm -g @fission-ai/openspec` under linuxbrew (shared by every repo). Full 35-repo sweep + failure-class taxonomy in `~/.whisper/repos/cv:charly-vibes/env.md` (openspec section). 1.14.2 also still has the TTY spinner flood (Fission-AI/OpenSpec#2106) — run validate piped or with `--no-interactive`.\n\n**Acceptance:**\n- [ ] Corpus passes `openspec validate --all --strict` under 1.14.2 with the same item set as 0.19.0\n- [ ] 0.19.0 keeps passing meanwhile (global install is still 0.19.0)\n- [ ] Any gate invoking openspec carries --no-interactive (TTY spinner flood)\n",
+            "estimated_minutes": 90,
+            "id": "pretender-2uv",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "design",
+              "openspec-upgrade"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "openspec/config.yaml"
+              ]
+            },
+            "notes": "Staleness note (issue-review 2026-11-19): the 2026-10-16 sweep predates the openspec 2.1 artifact migration + config.yaml 2.1.0 pin (Nov 2026). Re-run the @fission-ai/openspec@1.14.2 validation sweep against the migrated corpus FIRST and re-baseline the failing-item list before scheduling remediation.\nRe-validated 2026-11-27 under openspec 1.15.0: validate --all --strict now shows 14 passed, 5 failed (was 6 passed, 10 failed under 1.14.2) — failure set shrank but the 1.x upgrade remains blocked. Failing set and totals in the description need refresh when this ticket is picked up; re-anchored.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "openspec 1.x upgrade blocked: 10 validation failures under @fission-ai/openspec@1.14.2",
+            "updated_at": "2026-11-27T14:02:02Z"
+          },
+          {
+            "acceptance_criteria": "Gate-blocked finding persists across >= 3 runs (via last-findings.json first_seen) => bd issue created with rule, file, function, metric actual/limit; deduplicated by stable finding ID; no duplicate tickets for the same finding on repeat runs.",
+            "comment_count": 0,
+            "created_at": "2026-09-20T20:29:39Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-09-20T17:29:41Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-5bw",
+                "issue_id": "pretender-dj5",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-09-20T17:31:10Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "pretender-u8a",
+                "issue_id": "pretender-dj5",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 2,
+            "dependent_count": 0,
+            "description": "Investigated 2026-09-20: red findings never enter the tracker agents execute against — fixes happen (if at all) in the session's head, not the queue. Scope: a small integration where a gate-mode red that persists across N runs (needs resolution tracking first) can be exported as a bd issue with rule, file, function, and metric actual/limit in the body, deduplicated by stable finding ID. Out of scope: any non-bd tracker. Depends on resolution tracking (stable IDs) and the noise fix (min_assertions) so exported tickets are real.",
+            "estimated_minutes": 90,
+            "id": "pretender-dj5",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l",
+              "design"
+            ],
+            "metadata": {
+              "base_commit": "8929af6daaa81ec5897cded24980a3db12c80ed6",
+              "files": [
+                "pretender/src/main.rs",
+                "pretender/src/history.rs"
+              ]
+            },
+            "notes": "Issue-review 2026-11-19 acceptance criterion: file-header — pretender/src/history.rs lacks a Purpose/Responsibilities/Rationale header (finding_id/ResolutionStats shipped via u8a); add or update it as part of this slice. Premise re-verified against current tree; base_commit re-anchored.\nRe-validated at 71a5ac0 (2026-11-27): history.rs became history/ (events.rs, delta.rs); finding persistence (first_seen/last-findings) now lives in events/store.rs; min_assertions present in config/thresholds.rs + check/unit.rs. Prerequisites (closed 5bw, u8a) hold; re-anchored.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "Convert gate-blocked findings into bd issues so fixes enter the work queue",
+            "updated_at": "2026-11-27T14:02:03Z"
+          }
+        ]
+      },
+      {
+        "name": "git",
+        "observed_at": "2026-12-01T21:57:42.800440379+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "ahead": 0,
+          "behind": 0,
+          "branch": "main",
+          "dirty_files": 13,
+          "upstream_detail": null
+        }
+      },
+      {
+        "name": "openspec",
+        "observed_at": "2026-12-01T21:57:43.001438122+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "active_changes": 13,
+          "changes": [
+            {
+              "completedTasks": 11,
+              "lastModified": "2026-11-21T12:36:02.891Z",
+              "name": "update-app-threshold-defaults",
+              "status": "in-progress",
+              "totalTasks": 12
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-11-21T12:36:02.890Z",
+              "name": "adopt-genesis",
+              "status": "in-progress",
+              "totalTasks": 14
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-09-20T23:53:02.361Z",
+              "name": "update-min-assertions-scope",
+              "status": "in-progress",
+              "totalTasks": 13
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:13:19.030Z",
+              "name": "add-coupling-and-cohesion-metrics",
+              "status": "in-progress",
+              "totalTasks": 36
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:13:11.524Z",
+              "name": "add-mock-overuse-check",
+              "status": "in-progress",
+              "totalTasks": 21
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:12:49.442Z",
+              "name": "add-inheritance-depth-check",
+              "status": "in-progress",
+              "totalTasks": 12
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:12:49.442Z",
+              "name": "add-primitive-obsession-check",
+              "status": "in-progress",
+              "totalTasks": 15
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:12:49.441Z",
+              "name": "add-lazy-test-cluster-check",
+              "status": "in-progress",
+              "totalTasks": 14
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:12:49.441Z",
+              "name": "add-mutable-state-check",
+              "status": "in-progress",
+              "totalTasks": 14
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:12:49.441Z",
+              "name": "add-unwrap-density-check",
+              "status": "in-progress",
+              "totalTasks": 13
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-30T20:12:49.441Z",
+              "name": "add-void-mutator-check",
+              "status": "in-progress",
+              "totalTasks": 13
+            },
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-07-28T16:31:26.204Z",
+              "name": "add-test-duration-check",
+              "status": "in-progress",
+              "totalTasks": 35
+            },
+            {
+              "completedTasks": 18,
+              "lastModified": "2026-07-07T15:16:39.342Z",
+              "name": "add-doctor-command",
+              "status": "complete",
+              "totalTasks": 18
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
