@@ -8,6 +8,9 @@ on:
       - 'book.toml'
       - 'theme/**'
       - 'Cargo.toml'
+      - '.kaya/**'
+      - 'docs/public/**'
+      - 'docs/research/**'
     tags:
       - 'v*'
   workflow_dispatch:
@@ -40,6 +43,23 @@ jobs:
             cp "$dir/spec.md" "docs/src/specs/$name.md"
           done
 
+      - name: Copy language READMEs into docs source
+        run: |
+          mkdir -p docs/src/languages docs/src/specs
+          for dir in pretender/languages/*/; do
+            name=$(basename "$dir")
+            mkdir -p "docs/src/languages/$name"
+            cp "$dir/README.md" "docs/src/languages/$name/index.md"
+          done
+          sed -i 's|\.\./\.\./\.\./pretender/languages/|../languages/|g' docs/src/specs/*.md
+
+      - name: Copy generated record sources into docs source
+        run: |
+          mkdir -p docs/src/public docs/src/research/experiments
+          cp docs/public/*.md docs/src/public/
+          cp docs/research/*.md docs/src/research/
+          cp docs/research/experiments/*.md docs/src/research/experiments/
+
       - name: Generate release-status page from Cargo.toml
         # §6 (DDL-j0u): the book's version claims must come from Cargo.toml,
         # never from hand-typed text — hand-typed versions drift (ddl's
@@ -62,6 +82,9 @@ jobs:
 
       - name: Build book
         run: mdbook build
+
+      - name: Check book links
+        run: python3 scripts/check-links.py
 
       - name: Copy LLM summaries to site root
         run: cp llms.txt llm.txt book/
