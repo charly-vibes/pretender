@@ -129,5 +129,5 @@
 - structural-clarity/Artifact/research-2026-11-27-red-evidence-recorded-above — .wai/projects/structural-clarity/research/2026-11-27-red-evidence-recorded-above.md
 - structural-clarity/Artifact/research-2026-11-27-ship-note-recorded — .wai/projects/structural-clarity/research/2026-11-27-ship-note-recorded.md
 
-_127 nodes from 133 events._
+_127 nodes from 147 events._
 <!-- kaya:end generated:orientation.research-map -->

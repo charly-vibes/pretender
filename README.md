@@ -275,3 +275,18 @@ There is a distinction, even if looking at the commit history makes it hard to f
 
 Rendered docs are generated artifacts; the repository sources are
 authoritative — edit the repo sources, not the rendered output.
+
+## Research record
+
+This repo's research/design/decision record is event-sourced with
+[kaya](https://github.com/charly-vibes/kaya): `.kaya/ledger.jsonl` is the
+append-only ledger; `docs/research/` and `docs/public/` carry generated
+projections — build outputs, never hand-edited.
+
+- `just record-capture` — observe `.wai/` artifacts and git history, rebuild
+  projections (serialized under `.kaya/capture.lock`, skipped on a dirty
+  tree); runs nightly via `.github/workflows/record.yml`
+- `just record-check fail` — verify the committed record against its
+  projections, link-check the built book, and gate record lag (bound 60
+  commits); runs in pre-commit and CI (warn on PRs, fail on main)
+- The pinned tool version lives in `versions.ddl.toml`
