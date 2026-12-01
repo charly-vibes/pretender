@@ -55,7 +55,7 @@ declarations and constructors as function scopes. Enhanced `for` loops and
 - **`object_creation_expression`** (`new Foo(...)`) counts as a call for
   ABC C-count, which may inflate scores in builder-heavy code.
 - **Mutation testing** (`pretender mutation`) does not yet run PIT automatically.
-  See [Mutation testing](../../docs/mutation.md) for the manual workflow.
+  See [Mutation testing](https://github.com/charly/pretender/blob/main/docs/src/mutation.md) for the manual workflow.
 
 ## Known unsupported metrics
 
