@@ -37,6 +37,11 @@ docs/src/release.md
 # beads gate lock artifact
 .beads.gate.lock
 
+# kaya incremental build state + capture lock (runtime caches, pattern:
+# charly-vibes/kaya .gitignore @ v0.4.1 — ledger and seeds stay tracked)
+.kaya/build-state.json
+.kaya/capture.lock
+
 # Rust build output
 /target/
 
