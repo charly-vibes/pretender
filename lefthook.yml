@@ -112,6 +112,9 @@ pre-commit:
     # pretender-yn0j: the beads store is committed here, so lint it pre-commit
     beads-lint:
       run: just beads-lint
+    # record must stay in sync with the tree it describes
+    record-check:
+      run: just record-check fail
 
 pre-push:
   parallel: true

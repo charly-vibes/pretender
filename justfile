@@ -56,6 +56,24 @@ book:
 book-serve:
     mdbook serve --open
 
+# Fail when the built book contains a relative link the artifact cannot resolve
+links:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p docs/src/public docs/src/research/experiments
+    cp docs/public/*.md docs/src/public/
+    cp docs/research/*.md docs/src/research/
+    cp docs/research/experiments/*.md docs/src/research/experiments/
+    mkdir -p docs/src/languages docs/src/specs
+    for dir in pretender/languages/*/; do
+        name=$(basename "$dir")
+        mkdir -p "docs/src/languages/$name"
+        cp "$dir/README.md" "docs/src/languages/$name/index.md"
+    done
+    sed -i 's|\.\./\.\./\.\./pretender/languages/|../languages/|g' docs/src/specs/*.md
+    mdbook build
+    python3 scripts/check-links.py
+
 # Capture a record snapshot: observe wai artifacts and git history, then
 # rebuild the research projections. Serialized against concurrent captures
 # via a lockfile; skipped when the tree is dirty (checked under the lock, so
@@ -75,6 +93,21 @@ record-capture:
     kaya import wai --project pretender
     kaya import git --project pretender --exclude-message-prefix "chore(record):"
     kaya build
+    kaya publish
+
+# Verify the committed record against its projections without writing
+record-verify:
+    kaya check
+
+# Full record gate: verify, links, lag (mode warn|fail)
+record-check mode="warn": record-verify links
+    python3 scripts/record-lag.py --mode {{mode}} --bound 60
+
+# Fail when the record's capture frontier is more than `bound` commits behind
+# (nightly-only capture makes a day of lag normal; 60 covers the busiest
+# measured day, 42 record-relevant commits on 2026-11-24)
+record-lag mode="fail" bound="60":
+    python3 scripts/record-lag.py --mode {{mode}} --bound {{bound}}
 
 # Clean build output
 clean:
