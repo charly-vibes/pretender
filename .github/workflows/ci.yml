@@ -94,6 +94,13 @@ jobs:
 
       # Run the record gates: warn on pull requests, fail on main.
       # This is the same `just record-check` developers run locally.
+      # links builds the book, so mdbook must be present; pinned to the
+      # version the gates were verified against (§4: never latest).
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: 0.5.2
+
       - name: Run record gates
         run: |
           mode=warn
