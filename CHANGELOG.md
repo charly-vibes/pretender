@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased]
+## [0.14.0] - 2026-12-02
+
+### Added
+
+- **Update notice** — best-effort update check against crates.io prints
+  after command output; cached-passive and fail-silent, no telemetry.
+- **Release artifact** — the wild contract bundle is attached to every
+  release.
 
 ### Fixed
 
@@ -15,6 +22,15 @@
   leaf tests keep firing; (4) full-repo gate runs now resolve role globs
   against `./`-prefixed walked paths, so library-role `exported_params`
   (and other role-gated rules) report identically to path-scoped runs.
+- **Credential-safe issue URLs** — repo slug resolution delegates to
+  genesis::git `remote_key`, so PAT/userinfo remote URLs no longer leak
+  credentials into generated issue URLs.
+
+### Changed
+
+- genesis 0.15: history events write atomically (`atomic_write` replaces
+  the fsync-less tmp+rename); git2 queries dropped in favor of
+  genesis::git 0.14.
 
 ## [0.13.0] - 2026-11-27
 
