@@ -5,4 +5,5 @@
 - structural-clarity/Artifact/handoffs-2026-11-24-session-end — .wai/projects/structural-clarity/handoffs/2026-11-24-session-end.md
 - structural-clarity/Artifact/handoffs-2026-11-25-session-end — .wai/projects/structural-clarity/handoffs/2026-11-25-session-end.md
 - structural-clarity/Artifact/handoffs-2026-11-27-session-end — .wai/projects/structural-clarity/handoffs/2026-11-27-session-end.md
+- structural-clarity/Artifact/handoffs-2026-12-02-session-end — .wai/projects/structural-clarity/handoffs/2026-12-02-session-end.md
 <!-- kaya:end generated:reuse-handoff.handoff -->
