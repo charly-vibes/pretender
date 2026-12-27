@@ -50,6 +50,15 @@ pub(super) fn lease_diagnostic(mode: Mode) -> String {
     )
 }
 
+/// Conditions that fail closed in every mode: a configured-but-unevaluated
+/// coupling policy (pretender-7ykn — unknown must never pass) and an
+/// expired/missing/unparseable advisory lease (pretender-1te — tiered and
+/// guidance are dated downgrades from the gate default; the drift detector
+/// forces a renewed, dated decision).
+fn fail_closed(report: &CheckReport, mode: Mode, advisory_until: Option<&str>) -> bool {
+    report.coupling_policy_gap.is_some() || lease_fail_closed(mode, advisory_until)
+}
+
 /// The gate verdict for a completed scan: failure on any lease violation or
 /// gating finding in gate mode; advisory modes always succeed.
 pub(super) fn decide_exit_code(
@@ -58,10 +67,7 @@ pub(super) fn decide_exit_code(
     advisory_until: Option<&str>,
     baselined: &HashSet<String>,
 ) -> ExitCode {
-    // Advisory lease TTL (pretender-1te): tiered/guidance are dated
-    // downgrades from the gate default. Expired/missing/unparseable lease
-    // fails closed — the drift detector forcing a renewed, dated decision.
-    if lease_fail_closed(mode, advisory_until) {
+    if fail_closed(report, mode, advisory_until) {
         return ExitCode::FAILURE;
     }
     let gate_blocks = has_gating_finding(report, baselined);
@@ -71,12 +77,18 @@ pub(super) fn decide_exit_code(
     }
 }
 
-/// Whether the scan holds any finding that gates in gate mode.
-fn has_gating_finding(report: &CheckReport, baselined: &HashSet<String>) -> bool {
-    let has_skipped = report
+/// Whether any file carries an Error-severity diagnostic (parse errors and
+/// the like), which gate regardless of the baseline.
+fn has_error_diagnostics(report: &CheckReport) -> bool {
+    report
         .files
         .iter()
-        .any(|file| file.diagnostics.iter().any(|d| d.severity == "Error"));
+        .any(|file| file.diagnostics.iter().any(|d| d.severity == "Error"))
+}
+
+/// Whether the scan holds any finding that gates in gate mode.
+fn has_gating_finding(report: &CheckReport, baselined: &HashSet<String>) -> bool {
+    let has_skipped = has_error_diagnostics(report);
     // gently-if4: a violation gates only when its stable finding ID is NOT in
     // the adopted baseline (genuinely new). Baselined violations pass; the
     // other gate categories (parse errors, coupling, cycles, test durations)
@@ -90,6 +102,8 @@ fn has_gating_finding(report: &CheckReport, baselined: &HashSet<String>) -> bool
         .any(|m| !m.coupling_violations.is_empty());
     let has_cycle = !report.cycles.is_empty();
     let has_duration_violation = !report.test_findings.is_empty();
+    // (A configured-but-unevaluated coupling policy fails earlier, in
+    // decide_exit_code — pretender-7ykn — before any mode softening.)
     has_violation || has_skipped || has_coupling_violation || has_cycle || has_duration_violation
 }
 

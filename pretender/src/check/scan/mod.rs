@@ -21,10 +21,11 @@ use crate::CheckArgs;
 use anyhow::{Context, Result};
 use pretender::config::Config;
 use pretender::model::Module;
+use pretender::registry;
 use pretender::role_resolution::RoleDetector;
 use pretender::{coupling, external_plugin, git};
 use rayon::prelude::*;
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
 
 pub(crate) use parsers::get_parser;
@@ -110,12 +111,75 @@ fn scan_files(files: &[PathBuf], detector: &RoleDetector, config: &Config) -> Re
         files: reports,
         modules: Vec::new(),
         cycles: Vec::new(),
+        coupling_policy_gap: coupling_policy_gap(&modules, config),
         test_findings: Vec::new(),
         history: None,
     };
     attach_external_findings(&mut report, files);
     attach_coupling(&mut report, &modules, config);
     Ok(report)
+}
+
+/// Loud fail-closed policy failure (pretender-7ykn): Some(reason) when
+/// coupling/cycle limits are configured but any scanned file's language has
+/// no import capture, so the limits were not evaluated.
+fn coupling_policy_gap(modules: &[PathModule], config: &Config) -> Option<String> {
+    if !coupling::is_enabled(&config.thresholds.coupling) {
+        return None;
+    }
+    gap_message(&unevaluable_files(modules))
+}
+
+/// Scanned files whose language cannot produce an import graph.
+fn unevaluable_files(modules: &[PathModule]) -> Vec<(String, String)> {
+    modules
+        .iter()
+        .filter(|module| !registry::captures_imports(&module.module.language))
+        .map(|module| {
+            (
+                format!("{:?}", module.module.language),
+                module.path.display().to_string(),
+            )
+        })
+        .collect()
+}
+
+/// The policy-failure text naming the languages and files that could not be
+/// resolved; `None` when every scanned language is evaluable.
+fn gap_message(unevaluable: &[(String, String)]) -> Option<String> {
+    if unevaluable.is_empty() {
+        return None;
+    }
+    Some(format!(
+        "thresholds.coupling is configured but NOT evaluated: no import capture for {} \
+         (files: {}); fail-closed, not a green pass — add an adapter with import capture, \
+         restrict the scan to Rust sources, or remove the coupling limits",
+        language_summary(unevaluable),
+        file_sample(unevaluable),
+    ))
+}
+
+/// Per-language counts of the unevaluable files, e.g. `Python ×2`.
+fn language_summary(files: &[(String, String)]) -> String {
+    let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+    for (language, _) in files {
+        *counts.entry(language).or_insert(0) += 1;
+    }
+    let parts: Vec<String> = counts
+        .iter()
+        .map(|(language, count)| format!("{language} ×{count}"))
+        .collect();
+    parts.join(", ")
+}
+
+/// Up to three example paths so the message names concrete files.
+fn file_sample(files: &[(String, String)]) -> String {
+    const SAMPLE: usize = 3;
+    let paths: Vec<&str> = files.iter().take(SAMPLE).map(|(_, p)| p.as_str()).collect();
+    if files.len() > SAMPLE {
+        return format!("{}, …", paths.join(", "));
+    }
+    paths.join(", ")
 }
 
 /// A module's import graph paired with its source path, kept together for

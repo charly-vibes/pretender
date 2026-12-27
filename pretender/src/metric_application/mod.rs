@@ -23,8 +23,8 @@ use std::collections::{BTreeMap, HashMap};
 use anyhow::Result;
 
 use crate::engine::{
-    build_block, compile_query, count_captured_nodes, has_test_marker, index_capture_slots,
-    node_span, QueryEngine, WalkCtx, WeightMaps,
+    build_block, compile_query, count_assertions, has_test_marker, index_capture_slots, node_span,
+    QueryEngine, WalkCtx, WeightMaps,
 };
 use crate::model::{Block, BranchKind, CodeUnit, Language, UnitKind};
 use crate::plugin::{BranchWeights, NestingConfig};
@@ -106,7 +106,7 @@ impl QueryEngine {
             parent_class: None,
             has_test_attribute: has_test_marker(def_node, source),
             is_exported,
-            assertions: count_captured_nodes(body_node, &captures.assertions),
+            assertions: count_assertions(body_node, &captures.assertions, source),
         })
     }
 

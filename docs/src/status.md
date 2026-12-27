@@ -6,10 +6,10 @@
 
 | Command | Status | Notes |
 |---|---|---|
+| `pretender check` | stable | structural gate over scanned source (gate/tiered/guidance modes; `--staged`/`--diff-only` filters) |
 | `pretender init` | stable | project config bootstrap |
 | `pretender report` | stable | complexity report (cyclomatic, cognitive, abc, params) |
 | `pretender ci generate github` | stable | emit CI quality-check steps |
-| `pretender lint` | beta | complexity/lint gate over changed code |
 
 ## In progress
 

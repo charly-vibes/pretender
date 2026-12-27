@@ -261,6 +261,7 @@ mod sarif_region_tests {
             files,
             modules: vec![],
             cycles: vec![],
+            coupling_policy_gap: None,
             test_findings: vec![],
             history: None,
         }

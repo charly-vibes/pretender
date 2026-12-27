@@ -133,13 +133,29 @@ fn julia_test_macros_count_as_assertions() {
 }
 
 #[test]
-fn julia_non_test_macros_do_not_count() {
+fn julia_macros_that_do_not_count() {
+    // Non-test macros never count; a constant-only `@assert` is vacuous
+    // (pretender-r1yd) and does not count either. Table-driven so the shared
+    // parse-and-count shape lives in exactly one place.
+    let cases = [
+        (
+            "non-test macros",
+            "function show_it(x)\n    @show x\n    @info \"hello\" x\n    return x\nend\n",
+            0,
+        ),
+        (
+            "constant-only assert",
+            "function check_it(x)\n    @assert true\n    return x\nend\n",
+            0,
+        ),
+    ];
     let engine = julia_engine();
-    let source = "function show_it(x)\n    @show x\n    @info \"hello\" x\n    return x\nend\n";
-    let (module, _) = engine
-        .parse(Path::new("test.jl"), source)
-        .unwrap_or_else(|e| panic!("parse test.jl: {e:?}"));
-    assert_eq!(module.units[0].assertions, 0);
+    for (label, source, expected) in cases {
+        let (module, _) = engine
+            .parse(Path::new("test.jl"), source)
+            .unwrap_or_else(|e| panic!("parse test.jl: {e:?}"));
+        assert_eq!(module.units[0].assertions, expected, "{label}");
+    }
 }
 
 #[test]
@@ -199,9 +215,56 @@ fn counts_assertions_per_code_unit() {
 }
 
 #[test]
+fn rust_constant_only_vs_value_assertion_counts() {
+    // pretender-r1yd: provably constant-only forms never credit the
+    // assertion minimum; genuine value assertions still count. Table-driven
+    // so the shared parse-and-count shape lives in exactly one place.
+    let cases = [
+        (
+            "constant-only",
+            "#[test]\nfn vacuous() {\n    let a = 2;\n    assert!(true);\n    assert!(false, \"always\");\n    assert_eq!(a, a);\n    debug_assert_ne!(a, a);\n}\n",
+            0,
+        ),
+        (
+            "value assertions",
+            "#[test]\nfn credited() {\n    let a = 2;\n    let b = 3;\n    assert!(a > 0);\n    assert_eq!(a, b - 1);\n    assert_ne!(a, a + 1, \"distinct\");\n}\n",
+            3,
+        ),
+    ];
+    let engine = rust_engine();
+    for (label, source, expected) in cases {
+        let (module, _) = engine
+            .parse(Path::new("test.rs"), source)
+            .unwrap_or_else(|e| panic!("parse test.rs: {e:?}"));
+        assert_eq!(module.units[0].assertions, expected, "{label}");
+    }
+}
+
+#[test]
+fn python_bare_constant_assert_is_not_counted() {
+    let engine = engine_py();
+    let source = "def test_constant():\n    assert True\n\ndef test_real():\n    assert 1 == 1\n";
+    let (module, _) = engine
+        .parse(Path::new("test.py"), source)
+        .unwrap_or_else(|e| panic!("parse test.py: {e:?}"));
+    let constant = module
+        .units
+        .iter()
+        .find(|unit| unit.name == "test_constant")
+        .unwrap_or_else(|| panic!("unit test_constant captured"));
+    let real = module
+        .units
+        .iter()
+        .find(|unit| unit.name == "test_real")
+        .unwrap_or_else(|| panic!("unit test_real captured"));
+    assert_eq!(constant.assertions, 0);
+    assert_eq!(real.assertions, 1);
+}
+
+#[test]
 fn nested_function_assertions_do_not_count_toward_parent() {
     let engine = engine_py();
-    let source = "def test_outer():\n    def helper():\n        assert True\n    helper()\n";
+    let source = "def test_outer():\n    def helper():\n        assert ok\n    helper()\n";
     let (module, _) = engine
         .parse(Path::new("test.py"), source)
         .unwrap_or_else(|e| panic!("parse test.py: {e:?}"));

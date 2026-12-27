@@ -114,10 +114,51 @@ fn test_check_exempts_unattributed_rust_unit_from_min_assertions() {
 }
 
 #[test]
+fn test_check_constant_only_assertions_versus_minimum() {
+    // pretender-r1yd: provably constant-only assertions must not satisfy
+    // min_assertions; the negative control keeps satisfying it. Table-driven
+    // so the shared run-and-assert shape lives in exactly one place.
+    let cases = [
+        (
+            "tests/test_vacuous_true.rs",
+            "#[test]\nfn vacuous_true() {\n    assert!(true);\n}\n",
+            true,
+            "assert!(true) must not satisfy min_assertions",
+        ),
+        (
+            "tests/test_vacuous_eq.rs",
+            "#[test]\nfn vacuous_eq() {\n    let probe = 2;\n    assert_eq!(probe, probe);\n}\n",
+            true,
+            "assert_eq!(x, x) must not satisfy min_assertions",
+        ),
+        (
+            "tests/test_real_assert.rs",
+            "#[test]\nfn credited_assertion() {\n    let probe = 2;\n    assert!(probe > 1);\n}\n",
+            false,
+            "a value assertion must satisfy min_assertions",
+        ),
+    ];
+    for (rel, source, should_flag, message) in cases {
+        let (dir, staged) = write_temp_file(rel, source);
+        let output = check_in(&dir, &staged)
+            .output()
+            .unwrap_or_else(|e| panic!("failed to execute process: {e:?}"));
+
+        assert_eq!(output.status.code(), Some(0), "{message}");
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        assert_eq!(
+            stdout.contains("min_assertions"),
+            should_flag,
+            "{message}; stdout: {stdout}"
+        );
+    }
+}
+
+#[test]
 fn test_check_accepts_test_role_when_assertion_present() {
     let (_dir, staged) = write_temp_file(
         "tests/test_has_assertion.py",
-        "def test_has_assertion():\n    assert True\n",
+        "def test_has_assertion():\n    assert value\n",
     );
 
     let output = check(&staged)

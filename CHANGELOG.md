@@ -1,5 +1,31 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **Import resolution (pretender-psf5)** — coupling and import-cycle checks
+  now resolve Rust imports (`crate::`/`self::`/`super::`, braced trees,
+  globs, aliases) to real files instead of comparing raw import text against
+  paths; cycles on real source fail the gate, and unresolvable targets are
+  recorded instead of dropped.
+- **Fail-closed unevaluated coupling (pretender-7ykn)** — configuring
+  `[thresholds.coupling]` or cycle detection for a language without import
+  capture now fails the run in every mode with an explicit "not evaluated"
+  policy failure naming the languages and files.
+- **Parse failures gate (pretender-dybt)** — a file that fails to parse
+  yields an `Error` diagnostic naming the file and the first error site;
+  gate mode fails instead of treating unknown as OK.
+- **Vacuous assertions (pretender-r1yd)** — constant-only assertions
+  (`assert!(true)`, `assert_eq!(x, x)`, bare `assert True`) no longer
+  satisfy `min_assertions`.
+
+### Changed
+
+- **Docs accuracy (pretender-b126)** — the never-existing `pretender lint`
+  command is gone from the status page; the function-length default is
+  stated as 30 everywhere; default-mode text is unified on `gate`.
+
 ## [0.14.0] - 2026-12-02
 
 ### Added

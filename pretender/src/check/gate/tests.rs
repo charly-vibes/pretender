@@ -90,6 +90,7 @@ mod baseline_gate_tests {
             files,
             modules: vec![],
             cycles: vec![],
+            coupling_policy_gap: None,
             test_findings: vec![],
             history: None,
         }
@@ -97,6 +98,13 @@ mod baseline_gate_tests {
 
     fn baselined_ids(r: &CheckReport) -> HashSet<String> {
         violation_finding_ids(r).into_iter().collect()
+    }
+
+    /// Order-independent comparison aid: the finding IDs form a set, so the
+    /// assertion sorts both sides instead of mutating bindings in place.
+    fn sorted(mut ids: Vec<String>) -> Vec<String> {
+        ids.sort();
+        ids
     }
 
     /// A mechanical reformat shifted lines: same file, same function name,
@@ -177,14 +185,11 @@ mod baseline_gate_tests {
         // One ID scheme (u8a finding_id), not a second one: file scope uses
         // an empty unit name; no line numbers anywhere.
         let r = shifted_violation_report();
-        let mut ids = violation_finding_ids(&r);
-        ids.sort();
-        let mut expected = vec![
+        let expected = vec![
             "src/a.rs::parse::function_lines_max".to_string(),
             "src/a.rs::::file_lines".to_string(),
         ];
-        expected.sort();
-        assert_eq!(ids, expected);
+        assert_eq!(sorted(violation_finding_ids(&r)), sorted(expected));
     }
 
     #[test]
@@ -196,6 +201,26 @@ mod baseline_gate_tests {
             violation_finding_ids(&before),
             violation_finding_ids(&after),
             "a mechanical reformat must not change finding IDs"
+        );
+    }
+
+    #[test]
+    fn gate_fails_on_unevaluated_coupling_policy_in_every_mode() {
+        // pretender-7ykn: configured coupling limits that cannot be
+        // evaluated fail closed — advisory modes never soften this.
+        let mut r = report(vec![]);
+        r.coupling_policy_gap = Some("thresholds.coupling is configured but NOT evaluated".into());
+        assert_eq!(
+            decide_exit_code(&r, Mode::Gate, None, &HashSet::new()),
+            ExitCode::FAILURE
+        );
+        assert_eq!(
+            decide_exit_code(&r, Mode::Tiered, Some("2099-12-31"), &HashSet::new()),
+            ExitCode::FAILURE
+        );
+        assert_eq!(
+            decide_exit_code(&r, Mode::Guidance, Some("2099-12-31"), &HashSet::new()),
+            ExitCode::FAILURE
         );
     }
 

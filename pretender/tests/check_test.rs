@@ -24,6 +24,8 @@ mod common;
 // tests/check_test/ must be pinned by path.
 #[path = "check_test/config_test.rs"]
 mod config_test;
+#[path = "check_test/coupling_test.rs"]
+mod coupling_test;
 #[path = "check_test/data_model_test.rs"]
 mod data_model_test;
 #[path = "check_test/entry_test.rs"]
@@ -40,6 +42,8 @@ mod min_assertions_test;
 mod mock_support_test;
 #[path = "check_test/modes_test.rs"]
 mod modes_test;
+#[path = "check_test/parse_gate_test.rs"]
+mod parse_gate_test;
 #[path = "check_test/resolution_test.rs"]
 mod resolution_test;
 #[path = "check_test/unwrap_exclusions_test.rs"]

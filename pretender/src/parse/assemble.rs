@@ -116,14 +116,52 @@ pub(super) fn finished_module(
     module
 }
 
-/// The warning diagnostic emitted when the tree contains parse errors.
+/// The error diagnostic emitted when the tree contains parse errors
+/// (pretender-dybt): severity Error so gate mode fails, and the message
+/// names the file plus the first error site — an unparseable file is an
+/// unknown, never a silent clean pass.
 pub(super) fn parse_error_diagnostic(
     path: &std::path::Path,
     root: tree_sitter::Node,
 ) -> Diagnostic {
     Diagnostic {
-        message: format!("Parse errors detected in {}", path.display()),
+        message: format!(
+            "Failed to parse {}: {}",
+            path.display(),
+            first_error_reason(root)
+        ),
         span: Some(node_span(root)),
-        severity: DiagnosticSeverity::Warning,
+        severity: DiagnosticSeverity::Error,
+    }
+}
+
+/// Description of the first ERROR/MISSING node with its 1-based position;
+/// falls back to a generic reason when the tree carries only invisible
+/// errors.
+fn first_error_reason(root: tree_sitter::Node) -> String {
+    match first_error_node(root) {
+        Some(node) => format!(
+            "{} at line {}, column {}",
+            error_kind(node),
+            node.start_position().row + 1,
+            node.start_position().column + 1,
+        ),
+        None => "syntax error".to_string(),
+    }
+}
+
+/// The first error/missing node in depth-first order.
+fn first_error_node(node: tree_sitter::Node) -> Option<tree_sitter::Node> {
+    if node.is_error() || node.is_missing() {
+        return Some(node);
+    }
+    node.children(&mut node.walk()).find_map(first_error_node)
+}
+
+/// Whether the error site is an unexpected node or a missing one.
+fn error_kind(node: tree_sitter::Node) -> String {
+    match node.is_missing() {
+        true => format!("missing {}", node.kind()),
+        false => format!("unexpected {}", node.kind()),
     }
 }

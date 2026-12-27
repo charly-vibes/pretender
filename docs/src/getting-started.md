@@ -86,6 +86,10 @@ changed relative to `origin/main`:
 pretender check . --diff-only
 ```
 
+> `--diff-only` scans only the changed files, so whole-graph structural
+> checks — import cycles, coupling — cannot see cycles wholly outside the
+> diff. Prefer full scans (or `--staged`) when cycle detection is configured.
+
 ### Reading the output
 
 ```
@@ -100,8 +104,8 @@ pretender check . --diff-only
 | `⚠` | Advisory — metric exceeds the configured threshold (tiered mode) |
 | `✗` | Violation — metric exceeds the threshold in gate mode |
 
-In `gate` mode every violation exits non-zero. In the default tiered mode
-advisories are printed but exit is still zero.
+In `gate` mode (the default) every violation exits non-zero. In `tiered`
+mode advisories are printed but exit stays zero.
 
 ---
 

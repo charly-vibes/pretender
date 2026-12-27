@@ -45,6 +45,7 @@ pub(crate) fn write_json_report(
     let kind = EnvelopeKind::Check;
     let mut env = Envelope::success(version, version, kind, report, vec![], vec![]);
     apply_lease_warning(&mut env, lease_warning);
+    apply_policy_warning(&mut env, report);
     serde_json::to_writer_pretty(&mut *sink, &env)?;
     writeln!(sink)?;
     Ok(())
@@ -64,8 +65,26 @@ fn apply_lease_warning<T: Serialize>(env: &mut Envelope<T>, lease_warning: Optio
     }
 }
 
+/// Pretender-7ykn: a configured-but-unevaluated coupling policy is a
+/// structured envelope warning so JSON consumers see why `ok` is false.
+fn apply_policy_warning<T: Serialize>(env: &mut Envelope<T>, report: &CheckReport) {
+    if let Some(message) = &report.coupling_policy_gap {
+        env.ok = false;
+        env.warnings.push(Warning {
+            rule_name: "coupling-policy".to_string(),
+            entity_id: None,
+            message: message.clone(),
+            suggested_remediation: Some(COUPLING_REMEDIATION.to_string()),
+        });
+    }
+}
+
 /// Remediation hint attached to the advisory-lease warning.
 const LEASE_REMEDIATION: &str = "set advisory_until or switch to mode=gate";
+
+/// Remediation hint attached to the unevaluated-coupling policy warning.
+const COUPLING_REMEDIATION: &str =
+    "scan languages with import capture (Rust today) or remove the coupling limits";
 
 /// The finished check result: one report per `pretender check` run and
 /// the persisted shape of `.pretender/last-check.json`.
@@ -76,6 +95,12 @@ pub(crate) struct CheckReport {
     pub(crate) modules: Vec<ModuleReport>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) cycles: Vec<Vec<String>>,
+    /// Loud fail-closed policy failure (pretender-7ykn): Some(reason) when
+    /// coupling/cycle limits are configured but cannot be evaluated — e.g.
+    /// the scanned set contains a language with no import capture. Gate
+    /// verdict: fails in every mode, never a silent green pass.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) coupling_policy_gap: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) test_findings: Vec<test_report::TestDurationFinding>,
     #[serde(skip_serializing_if = "Option::is_none")]

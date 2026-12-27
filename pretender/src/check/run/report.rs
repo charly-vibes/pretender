@@ -44,11 +44,20 @@ pub(super) fn write_outputs(
         verbose: args.report.show_all,
         color: args.report.output.is_none() && color_enabled(),
     };
+    warn_coupling_policy_gap(report);
     write_check_report(sink, report, &ctx, lease_warning)?;
     if baseline_present && matches!(format, ReportFormat::Human) {
         write_gate_summary(sink, &baselined, current_ids, ctx.color)?;
     }
     persist_and_decide(report, config, sink, &baselined)
+}
+
+/// Loud policy failure on stderr before any report (pretender-7ykn) —
+/// stdout stays a parseable report.
+fn warn_coupling_policy_gap(report: &CheckReport) {
+    if let Some(message) = &report.coupling_policy_gap {
+        eprintln!("error: {message}");
+    }
 }
 
 /// Presentation context for the check report: everything the writers need,
@@ -66,6 +75,7 @@ fn empty_check_report() -> CheckReport {
         files: vec![],
         modules: Vec::new(),
         cycles: Vec::new(),
+        coupling_policy_gap: None,
         test_findings: Vec::new(),
         history: None,
     }

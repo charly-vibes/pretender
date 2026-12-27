@@ -1,17 +1,24 @@
 //! Module-level coupling metrics: Ce, Ca, CBO, LCOM-HS, and cycle detection.
 //! Purpose: surface structural coupling between modules so it can be gated on.
-//! Responsibilities: build the dependency graph from parsed files, compute
-//! Ce/Ca/CBO, emit per-module threshold violations, detect import cycles.
+//! Responsibilities: build the dependency graph from resolved import targets
+//! (never raw import text — pretender-psf5), compute Ce/Ca/CBO, emit
+//! per-module threshold violations, detect import cycles, and keep the
+//! edges that could not be resolved to a scanned file.
 //! Rationale: a "module" is a single source file; coupling comes from the
 //! import graph across all parsed files in a check run.
 
 use crate::config::CouplingThresholds;
+use std::collections::BTreeSet;
 
 mod cycles;
-use crate::model::{Import, Module};
+mod resolve;
+use crate::model::Module;
 use cycles::detect_cycles;
+use resolve::resolve_imports;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
+
+pub use resolve::UnresolvedEdge;
 
 /// A single finding for a module-level coupling violation.
 #[derive(Debug, Clone, PartialEq)]
@@ -40,6 +47,11 @@ pub struct CycleReport {
 pub struct CouplingAnalysis {
     pub modules: Vec<ModuleReport>,
     pub cycles: Vec<CycleReport>,
+    /// Import edges that could not be resolved to a file in the scanned set
+    /// (extern crates, missing targets, languages without file-mapped
+    /// imports). Never silently dropped — later consumers need them
+    /// (pretender-psf5).
+    pub unresolved: Vec<UnresolvedEdge>,
 }
 
 /// Build the dependency graph and compute coupling metrics for all modules.
@@ -53,9 +65,10 @@ pub fn analyze(
         return CouplingAnalysis::default();
     }
 
-    let graph = build_graph(modules);
+    let mut graph = build_graph(modules);
     let counts = compute_coupling(&graph);
-    finish_analysis(&graph, &counts, thresholds)
+    let unresolved = std::mem::take(&mut graph.unresolved);
+    finish_analysis(&graph, &counts, thresholds, unresolved)
 }
 
 /// Sorted module reports plus optional cycle detection, assembled from a
@@ -64,33 +77,59 @@ fn finish_analysis(
     graph: &DependencyGraph,
     counts: &CouplingCounts,
     thresholds: &CouplingThresholds,
+    unresolved: Vec<UnresolvedEdge>,
 ) -> CouplingAnalysis {
-    let mut modules_sorted: Vec<String> = graph.all_modules.iter().cloned().collect();
-    modules_sorted.sort();
+    let modules_sorted = sorted_modules(graph);
     let reports = counts.build_reports(&modules_sorted, thresholds);
-
-    let cycles = if thresholds.cycle_detection {
-        detect_cycles(&graph.outgoing)
-    } else {
-        Vec::new()
-    };
-
+    let cycles = detect_cycles_if_enabled(graph, thresholds);
     CouplingAnalysis {
         modules: reports,
         cycles,
+        unresolved,
     }
 }
 
-/// Dependency graph plus the set of known module paths.
+/// All module names in deterministic (sorted) order.
+fn sorted_modules(graph: &DependencyGraph) -> Vec<String> {
+    graph
+        .all_modules
+        .iter()
+        .cloned()
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect()
+}
+
+/// Cycle detection result, honoring the threshold switch.
+fn detect_cycles_if_enabled(
+    graph: &DependencyGraph,
+    thresholds: &CouplingThresholds,
+) -> Vec<CycleReport> {
+    if thresholds.cycle_detection {
+        detect_cycles(&graph.outgoing)
+    } else {
+        Vec::new()
+    }
+}
+
+/// Dependency graph plus the scanned file set imports resolve against.
 struct DependencyGraph {
     outgoing: HashMap<String, HashSet<String>>,
     all_modules: HashSet<String>,
+    files: HashSet<String>,
+    unresolved: Vec<UnresolvedEdge>,
 }
 
 fn build_graph(modules: &[(PathBuf, &Module)]) -> DependencyGraph {
+    let files: HashSet<String> = modules
+        .iter()
+        .map(|(path, module)| normalize_module_path(path, module))
+        .collect();
     let mut graph = DependencyGraph {
         outgoing: HashMap::new(),
         all_modules: HashSet::new(),
+        files,
+        unresolved: Vec::new(),
     };
 
     for (file_path, module) in modules {
@@ -100,18 +139,15 @@ fn build_graph(modules: &[(PathBuf, &Module)]) -> DependencyGraph {
     graph
 }
 
-/// Add one module and its resolved in-project imports to the graph.
+/// Add one module and its resolved in-project imports to the graph;
+/// unresolvable targets are recorded, not dropped.
 fn insert_module(graph: &mut DependencyGraph, file_path: &Path, module: &Module) {
     let module_path = normalize_module_path(file_path, module);
     graph.all_modules.insert(module_path.clone());
 
-    let deps: HashSet<String> = module
-        .imports
-        .iter()
-        .filter_map(|imp| resolve_import_path(&module_path, imp))
-        .collect();
-
+    let (deps, unresolved) = resolve_imports(&module_path, module, &graph.files);
     graph.outgoing.insert(module_path, deps);
+    graph.unresolved.extend(unresolved);
 }
 
 /// Per-module coupling counts: efferent (Ce), afferent (Ca), and CBO.
@@ -124,17 +160,17 @@ struct CouplingCounts {
 impl CouplingCounts {
     /// One report per module in sorted order, with its threshold violations.
     fn build_reports(&self, mods: &[String], thresholds: &CouplingThresholds) -> Vec<ModuleReport> {
-        let mut reports: Vec<ModuleReport> = Vec::new();
-        for mod_path in mods {
-            let ce = self.ce.get(mod_path).copied().unwrap_or(0);
-            let ca = self.ca.get(mod_path).copied().unwrap_or(0);
-            let cbo = self.cbo.get(mod_path).copied().unwrap_or(0);
-            reports.push(ModuleReport {
-                path: mod_path.clone(),
-                violations: threshold_violations(ce, ca, cbo, thresholds),
-            });
-        }
-        reports
+        mods.iter()
+            .map(|mod_path| {
+                let ce = self.ce.get(mod_path).copied().unwrap_or(0);
+                let ca = self.ca.get(mod_path).copied().unwrap_or(0);
+                let cbo = self.cbo.get(mod_path).copied().unwrap_or(0);
+                ModuleReport {
+                    path: mod_path.clone(),
+                    violations: threshold_violations(ce, ca, cbo, thresholds),
+                }
+            })
+            .collect()
     }
 }
 
@@ -146,15 +182,15 @@ fn compute_coupling(graph: &DependencyGraph) -> CouplingCounts {
 }
 
 /// Efferent (out-going in-project) edges per module, and the mirrored
-/// afferent count per imported module.
+/// afferent count per imported module. Resolved deps are in-project by
+/// construction, so every edge counts.
 fn compute_ce_ca(graph: &DependencyGraph) -> (HashMap<String, u32>, HashMap<String, u32>) {
     let mut ce = HashMap::new();
     let mut ca = HashMap::new();
 
     for (mod_path, deps) in &graph.outgoing {
-        let internal_deps: Vec<String> = deps.intersection(&graph.all_modules).cloned().collect();
-        ce.insert(mod_path.clone(), internal_deps.len() as u32);
-        for dep in &internal_deps {
+        ce.insert(mod_path.clone(), deps.len() as u32);
+        for dep in deps {
             *ca.entry(dep.clone()).or_insert(0) += 1;
         }
     }
@@ -207,18 +243,10 @@ fn normalize_module_path(file_path: &std::path::Path, _module: &Module) -> Strin
     s.strip_prefix("./").unwrap_or(&s).to_string()
 }
 
-/// Resolve an import to a module path. Returns None for external/library
-/// imports that can't be resolved to a project module.
-fn resolve_import_path(_current_module: &str, imp: &Import) -> Option<String> {
-    // For now, return the module string as-is. The coupling analysis only
-    // counts connections between modules that are both in the parsed set.
-    let module = imp.module.trim_matches('"').trim();
-    let skipped = module.is_empty() || module.starts_with("std::") || module.starts_with("core::");
-    (!skipped).then(|| module.to_string())
-}
-
-/// Check if any coupling threshold is enabled.
-fn is_enabled(thresholds: &CouplingThresholds) -> bool {
+/// Whether any coupling threshold is enabled. Public: the check pipeline
+/// consults it for the fail-closed policy decision on limits that cannot be
+/// evaluated (pretender-7ykn).
+pub fn is_enabled(thresholds: &CouplingThresholds) -> bool {
     [
         thresholds.ce_max,
         thresholds.ca_max,

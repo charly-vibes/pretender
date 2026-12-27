@@ -4,7 +4,7 @@
 //! # Responsibilities
 //! [`build_block`] and its recursive visitors ([`visit_child`],
 //! [`walk_block`], [`collect_nested_blocks`]) assemble branches,
-//! assignments, calls, and nested blocks; [`count_captured_nodes`] and
+//! assignments, calls, and nested blocks; [`count_assertions`] and
 //! [`has_test_marker`] answer the two sibling questions the metric
 //! layer asks; [`is_nested_definition`] keeps inner definitions out of
 //! their parents' bodies.
@@ -18,6 +18,7 @@
 
 use std::collections::BTreeMap;
 
+use super::assertion_text;
 use super::clause::{clause_or_branch_nodes, named_forms};
 use crate::metric_application::CaptureMap;
 use crate::model::{Block, CallSite, Span};
@@ -195,16 +196,35 @@ fn descend_unvisited(
     }
 }
 
-pub(crate) fn count_captured_nodes(
+/// Count the assertion captures inside `body`, excluding constant-only
+/// assertions (pretender-r1yd): `assert!(true)` / `assert_eq!(x, x)` prove
+/// nothing, so they no longer credit the assertion-minimum check. Text that
+/// cannot be read stays credited — only provably vacuous forms are skipped.
+pub(crate) fn count_assertions(
     node: tree_sitter::Node,
     captured_ids: &std::collections::HashSet<usize>,
+    source: &[u8],
 ) -> u32 {
-    u32::from(captured_ids.contains(&node.id()))
+    let credited = u32::from(is_credited_assertion(node, captured_ids, source));
+    credited
         + node
             .children(&mut node.walk())
             .filter(|child| !is_nested_definition(*child))
-            .map(|child| count_captured_nodes(child, captured_ids))
+            .map(|child| count_assertions(child, captured_ids, source))
             .sum::<u32>()
+}
+
+/// True when the node is a captured assertion whose text is not provably
+/// constant-only.
+fn is_credited_assertion(
+    node: tree_sitter::Node,
+    captured_ids: &std::collections::HashSet<usize>,
+    source: &[u8],
+) -> bool {
+    captured_ids.contains(&node.id())
+        && node
+            .utf8_text(source)
+            .map_or(true, |text| !assertion_text::is_constant_only(text))
 }
 
 /// True when the definition carries a test-registration attribute

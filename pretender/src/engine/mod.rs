@@ -22,10 +22,11 @@ use crate::metric_application::BranchCaptureSpec;
 use crate::model::Language;
 use crate::plugin::{BranchWeights, NestingConfig};
 
+mod assertion_text;
 mod clause;
 mod walk;
 
-pub(crate) use walk::{build_block, count_captured_nodes, has_test_marker, node_span, WalkCtx};
+pub(crate) use walk::{build_block, count_assertions, has_test_marker, node_span, WalkCtx};
 
 pub struct QueryEngine {
     pub(crate) language: tree_sitter::Language,

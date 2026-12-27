@@ -89,6 +89,16 @@ pub fn supports_extension(ext: &str) -> bool {
     lookup(ext).is_some()
 }
 
+/// Whether `language`'s adapter captures imports (`@import` in its query).
+/// Single source of truth for coupling evaluability (pretender-7ykn), derived
+/// from the shipped query data: an adapter joins the coupling graph — and the
+/// fail-closed policy check stops firing for it — once its query captures it.
+pub fn captures_imports(language: &Language) -> bool {
+    REGISTRY
+        .iter()
+        .any(|record| &record.language == language && record.query.contains("@import"))
+}
+
 pub static REGISTRY: [LangRecord; 14] = [
     LangRecord {
         grammar: Grammar::CSharp,

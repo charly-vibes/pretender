@@ -98,9 +98,9 @@ Over threshold, each finding names the function and metric:
     ADVISORY cyclomatic 14 > 10
 ```
 
-`⚠` advisories still exit 0 in the default `tiered` mode; `✗` violations in
-`gate` mode exit 1. Run `pretender explain <metric>` for any threshold's
-definition and citation.
+`⚠` advisories (`tiered` mode) exit 0; `✗` violations in the default `gate`
+mode exit 1. Run `pretender explain <metric>` for any threshold's definition
+and citation.
 
 ## Common workflows
 
@@ -180,7 +180,10 @@ pretender check <paths...> [flags]
   --advisory-until <DATE>       Advisory lease expiry (ISO YYYY-MM-DD) for
                                 tiered/guidance; expired lease fails closed
   --staged                      Check only git-staged files
-  --diff-only                   Check only files changed vs --diff-base
+  --diff-only                   Check only files changed vs --diff-base.
+                                Note: only changed files are scanned, so
+                                whole-graph checks (import cycles, coupling)
+                                cannot see cycles wholly outside the diff.
   --diff-base <ref>             Base ref for --diff-only (default: origin/main)
 ```
 
@@ -191,7 +194,7 @@ pretender check <paths...> [flags]
 | `cyclomatic` | 1 + decision points | 10 |
 | `cognitive` | Nesting-weighted branch sum | 15 |
 | `abc` | √(A²+B²+C²) | 30 |
-| `function_lines` | end_line − start_line + 1 | 40 |
+| `function_lines` | end_line − start_line + 1 | 30 |
 | `file_lines` | Total lines in file | 400 |
 | `nesting_max` | Maximum control-flow depth | 3 |
 | `params` | Formal parameter count | 4 |

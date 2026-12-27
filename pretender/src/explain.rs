@@ -38,7 +38,7 @@ const CATALOG: &[MetricDoc] = &[
         name: "function_lines",
         measures: "Source lines spanned by a function or method, including signature and closing brace.",
         formula: "end_line − start_line + 1",
-        default_threshold: "40 (app), 100 (script), 80 (test)",
+        default_threshold: "30 (app), 100 (script), 80 (test)",
         citation: "Clean Code (Martin, 2008) §3; SonarQube default 150 lines",
         improve: "Extract cohesive sub-routines; separate setup from logic; remove dead branches.",
     },
