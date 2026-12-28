@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-28
+
 ### Added
 
 - **Architecture boundaries (`[[boundaries]]`, add-boundary-rule)** — new
