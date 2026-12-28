@@ -6,12 +6,15 @@
 //! section, and domain validation wiring. The thresholds tree lives in
 //! [`thresholds`], the remaining sections in [`sections`].
 
+mod boundaries;
+mod globs;
 mod sections;
 mod thresholds;
 
+pub use globs::{compile as glob_compile, matches_path as glob_matches_path};
 pub use sections::{
-    Band, Bands, Execute, MockPatterns, Output, OutputFormat, Patterns, Plugins, RoleMatcher,
-    Roles, Scope, TimeUnit,
+    boundary_may_use, boundary_warnings, Band, Bands, BoundaryConfig, BoundaryRule, Execute,
+    MockPatterns, Output, OutputFormat, Patterns, Plugins, RoleMatcher, Roles, Scope, TimeUnit,
 };
 pub use thresholds::{
     AppChecksThresholds, AppThresholds, CouplingThresholds, DurationThresholds, LibraryThresholds,
@@ -32,10 +35,18 @@ pub struct Config {
     pub bands: Bands,
     pub scope: Scope,
     pub execute: Execute,
-    pub plugins: Plugins,
     pub output: Output,
     pub roles: Roles,
     pub patterns: Patterns,
+    /// Architecture boundary tables (add-boundary-rule) plus the plugins
+    /// section, grouped (see [`BoundaryConfig`]) so this struct's own field
+    /// count stays under the gate cap. `#[serde(flatten)]` keeps the
+    /// TOML surface byte-identical; the flatten field's `Deref` keeps
+    /// `config.boundaries` slice-shaped at every call site. Empty unless
+    /// the repo declares `[[boundaries]]`, so configs without them parse
+    /// identically to before.
+    #[serde(flatten)]
+    pub boundaries: BoundaryConfig,
 }
 
 impl Config {

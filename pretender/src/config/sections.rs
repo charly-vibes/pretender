@@ -9,10 +9,14 @@
 //! Split out of `config.rs` (wave 4 ratchet) so each file stays under the
 //! file-size gate; struct bodies moved verbatim, with `Roles::default`
 //! factored through [`role_matcher`] to keep the constructor within the
-//! function-length threshold.
+//! function-length threshold. The `[[boundaries]]` machinery lives in
+//! [`super::boundaries`], re-exported here so `config::sections::*` paths
+//! stay stable.
 
 use genesis::config::ConfigValidation;
 use serde::{Deserialize, Serialize};
+
+pub use super::boundaries::{boundary_may_use, boundary_warnings, BoundaryConfig, BoundaryRule};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 pub struct Band {

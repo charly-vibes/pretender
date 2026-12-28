@@ -14,6 +14,8 @@
 
 // Explicit #[path]: integration-test crate roots resolve child modules
 // directory-relative in this toolchain (see check_test.rs).
+#[path = "config_test/boundaries.rs"]
+mod boundaries;
 #[path = "config_test/defaults.rs"]
 mod defaults;
 #[path = "config_test/lease.rs"]

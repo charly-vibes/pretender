@@ -7,7 +7,8 @@
 //! Everything between "have config" and "have a CheckReport": staged/diff
 //! filtering, the gitignore-aware walk (via `super::collect`), and the
 //! analysis fan-out. The `test_cmd` probe lives in `super::scan::test_cmd`;
-//! the parser registry in `super::scan::parsers`.
+//! the parser registry in `super::scan::parsers`; the boundary warnings,
+//! policy-gap wiring, and report attachment in `super::scan::boundaries`.
 //!
 //! # Rationale
 //! Split out of the check-pipeline driver (pretender-5zo.2.2) and then into
@@ -16,22 +17,30 @@
 //! split into verbatim-behaving helpers.
 use super::analyze::analyze_path;
 use super::collect::{apply_file_filter, collect_input_files_with_override};
-use crate::report::{CheckReport, CouplingViolationReport, FileReport, ModuleReport};
+use crate::report::{
+    BoundariesPolicyGap, BoundaryFindings, CheckReport, CouplingViolationReport, FileReport,
+    ModuleReport, UnresolvedImportReport,
+};
 use crate::CheckArgs;
 use anyhow::{Context, Result};
 use pretender::config::Config;
 use pretender::model::Module;
-use pretender::registry;
 use pretender::role_resolution::RoleDetector;
 use pretender::{coupling, external_plugin, git};
 use rayon::prelude::*;
-use std::collections::{BTreeMap, HashSet};
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
+
+mod boundaries;
 
 pub(crate) use parsers::get_parser;
 
 pub(crate) mod parsers;
 mod test_cmd;
+
+use boundaries::{
+    attach_boundaries, coupling_policy_gap, unknown_import_base, warn_boundary_config,
+};
 
 /// Collect and analyze the files to check. `Ok(None)` means a staged/diff
 /// run found no allowed files — the caller short-circuits with a
@@ -45,7 +54,9 @@ pub(super) fn scan_for_check(
         return Ok(None);
     };
     warn_unsupported_paths(args, &files);
-    let mut report = scan_files(&files, detector, config)?;
+    warn_boundary_config(config, &files);
+    let base = unknown_import_base(args, config);
+    let mut report = scan_files(&files, detector, config, base.clone())?;
     test_cmd::run_test_duration_pass(args, &mut report, detector, config)?;
     Ok(Some(report))
 }
@@ -105,88 +116,103 @@ fn warn_unsupported_paths(args: &CheckArgs, files: &[PathBuf]) {
 
 /// Analyze every file and assemble the report with external and coupling
 /// findings attached.
-fn scan_files(files: &[PathBuf], detector: &RoleDetector, config: &Config) -> Result<CheckReport> {
+fn scan_files(
+    files: &[PathBuf],
+    detector: &RoleDetector,
+    config: &Config,
+    base: Option<(PathBuf, String)>,
+) -> Result<CheckReport> {
     let (reports, modules) = analyze_files(files, detector, config)?;
-    let mut report = CheckReport {
-        files: reports,
-        modules: Vec::new(),
-        cycles: Vec::new(),
-        coupling_policy_gap: coupling_policy_gap(&modules, config),
-        test_findings: Vec::new(),
-        history: None,
-    };
+    let mut report = report_with_policy_gaps(reports, &modules, config);
     attach_external_findings(&mut report, files);
     attach_coupling(&mut report, &modules, config);
+    attach_boundaries(&mut report, &modules, config, base);
     Ok(report)
 }
 
-/// Loud fail-closed policy failure (pretender-7ykn): Some(reason) when
-/// coupling/cycle limits are configured but any scanned file's language has
-/// no import capture, so the limits were not evaluated.
-fn coupling_policy_gap(modules: &[PathModule], config: &Config) -> Option<String> {
-    if !coupling::is_enabled(&config.thresholds.coupling) {
-        return None;
+/// Fresh report with only the policy-gap fields decided; the `attach_*`
+/// passes fill in the findings afterwards.
+fn report_with_policy_gaps(
+    files: Vec<FileReport>,
+    modules: &[PathModule],
+    config: &Config,
+) -> CheckReport {
+    CheckReport {
+        files,
+        modules: Vec::new(),
+        cycles: Vec::new(),
+        unresolved_imports: Vec::new(),
+        boundary_findings: BoundaryFindings::default(),
+        coupling_policy_gap: coupling_policy_gap(modules, config),
+        boundaries_gap: BoundariesPolicyGap {
+            boundaries_policy_gap: boundaries::boundaries_policy_gap(modules, config),
+        },
+        test_findings: Vec::new(),
+        history: None,
     }
-    gap_message(&unevaluable_files(modules))
 }
 
-/// Scanned files whose language cannot produce an import graph.
-fn unevaluable_files(modules: &[PathModule]) -> Vec<(String, String)> {
-    modules
+/// Merge external plugin findings into their file reports.
+fn attach_external_findings(report: &mut CheckReport, files: &[PathBuf]) {
+    let plugins = external_plugin::load_plugins(&external_plugin::default_metrics_dir());
+    if plugins.is_empty() {
+        return;
+    }
+    let mut external = external_plugin::run_plugins(&plugins, files);
+    for file_report in &mut report.files {
+        if let Some(findings) = external.remove(&file_report.path) {
+            file_report.external_findings = findings;
+        }
+    }
+}
+
+/// Run coupling analysis if thresholds are configured and attach module
+/// violations and cycles to the report.
+fn attach_coupling(report: &mut CheckReport, modules: &[PathModule], config: &Config) {
+    let result = coupling::analyze(&module_pairs(modules), &config.thresholds.coupling);
+    report.modules = module_reports(&result);
+    report.cycles = cycle_participants(&result);
+    report.unresolved_imports = unresolved_import_reports(&result);
+}
+
+/// Per-module coupling-violation reports from the analysis result.
+fn module_reports(result: &coupling::CouplingAnalysis) -> Vec<ModuleReport> {
+    result
+        .modules
         .iter()
-        .filter(|module| !registry::captures_imports(&module.module.language))
-        .map(|module| {
-            (
-                format!("{:?}", module.module.language),
-                module.path.display().to_string(),
-            )
+        .map(|m| ModuleReport {
+            path: m.path.clone(),
+            coupling_violations: m.violations.iter().map(coupling_violation).collect(),
         })
         .collect()
 }
 
-/// The policy-failure text naming the languages and files that could not be
-/// resolved; `None` when every scanned language is evaluable.
-fn gap_message(unevaluable: &[(String, String)]) -> Option<String> {
-    if unevaluable.is_empty() {
-        return None;
-    }
-    Some(format!(
-        "thresholds.coupling is configured but NOT evaluated: no import capture for {} \
-         (files: {}); fail-closed, not a green pass — add an adapter with import capture, \
-         restrict the scan to Rust sources, or remove the coupling limits",
-        language_summary(unevaluable),
-        file_sample(unevaluable),
-    ))
-}
-
-/// Per-language counts of the unevaluable files, e.g. `Python ×2`.
-fn language_summary(files: &[(String, String)]) -> String {
-    let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
-    for (language, _) in files {
-        *counts.entry(language).or_insert(0) += 1;
-    }
-    let parts: Vec<String> = counts
+/// Cycle participant lists from the analysis result.
+fn cycle_participants(result: &coupling::CouplingAnalysis) -> Vec<Vec<String>> {
+    result
+        .cycles
         .iter()
-        .map(|(language, count)| format!("{language} ×{count}"))
-        .collect();
-    parts.join(", ")
+        .map(|c| c.participants.clone())
+        .collect()
 }
 
-/// Up to three example paths so the message names concrete files.
-fn file_sample(files: &[(String, String)]) -> String {
-    const SAMPLE: usize = 3;
-    let paths: Vec<&str> = files.iter().take(SAMPLE).map(|(_, p)| p.as_str()).collect();
-    if files.len() > SAMPLE {
-        return format!("{}, …", paths.join(", "));
-    }
-    paths.join(", ")
+/// Unresolved import edges from the analysis result.
+fn unresolved_import_reports(result: &coupling::CouplingAnalysis) -> Vec<UnresolvedImportReport> {
+    result
+        .unresolved
+        .iter()
+        .map(|e| UnresolvedImportReport {
+            from: e.from.clone(),
+            target: e.target.clone(),
+        })
+        .collect()
 }
 
 /// A module's import graph paired with its source path, kept together for
 /// the coupling pass.
-struct PathModule {
-    path: PathBuf,
-    module: Module,
+pub(super) struct PathModule {
+    pub(super) path: PathBuf,
+    pub(super) module: Module,
 }
 
 /// Parse and analyze files in parallel, sorted by path, split into reports
@@ -218,41 +244,8 @@ fn split_reports_and_modules(
         .unzip()
 }
 
-/// Merge external plugin findings into their file reports.
-fn attach_external_findings(report: &mut CheckReport, files: &[PathBuf]) {
-    let plugins = external_plugin::load_plugins(&external_plugin::default_metrics_dir());
-    if plugins.is_empty() {
-        return;
-    }
-    let mut external = external_plugin::run_plugins(&plugins, files);
-    for file_report in &mut report.files {
-        if let Some(findings) = external.remove(&file_report.path) {
-            file_report.external_findings = findings;
-        }
-    }
-}
-
-/// Run coupling analysis if thresholds are configured and attach module
-/// violations and cycles to the report.
-fn attach_coupling(report: &mut CheckReport, modules: &[PathModule], config: &Config) {
-    let result = coupling::analyze(&module_pairs(modules), &config.thresholds.coupling);
-    report.modules = result
-        .modules
-        .iter()
-        .map(|m| ModuleReport {
-            path: m.path.clone(),
-            coupling_violations: m.violations.iter().map(coupling_violation).collect(),
-        })
-        .collect();
-    report.cycles = result
-        .cycles
-        .iter()
-        .map(|c| c.participants.clone())
-        .collect();
-}
-
-/// `(path, module)` pairs for the coupling analyzer.
-fn module_pairs(modules: &[PathModule]) -> Vec<(PathBuf, &Module)> {
+/// `(path, module)` pairs for the coupling and boundary analyzers.
+pub(super) fn module_pairs(modules: &[PathModule]) -> Vec<(PathBuf, &Module)> {
     modules
         .iter()
         .map(|pm| (pm.path.clone(), &pm.module))

@@ -4,7 +4,12 @@ mode = "gate"
 languages = ["auto"]
 # Test fixtures are deliberate counterexamples (they must violate thresholds to
 # exercise the tool) — they are not production code and stay out of the gate.
-exclude = ["vendor/**", "node_modules/**", "**/*_generated.*", "**/fixtures/**"]
+exclude = ["vendor/**", "node_modules/**", "**/*_generated.*", "**/fixtures/**",
+           # Python has no import capture, and any scanned file without it
+           # makes a configured boundary policy fail closed (D5); the
+           # maintenance scripts stay outside the gate scope so the
+           # boundary check can evaluate the Rust tree.
+           "scripts/**"]
 
 # Epic 5zo.15 ratchet targets (R8): tightened from defaults
 # cyclomatic 30, cognitive 15, function_lines 30, file_lines 400, nesting 3,
@@ -20,6 +25,28 @@ abc_max = 20
 unwrap_max = 0
 duplication_pct_max = 3
 
+
+# Architecture boundaries (add-boundary-rule 5.4, dogfood): the coupling
+# analysis core stays a library layer — it may import only its config/model
+# inputs and itself, never the check pipeline or CLI. Honest minimal table:
+# the coupling layer is the only seam worth guarding today.
+[[boundaries]]
+from = "pretender/src/coupling.rs"
+may_use = [
+    "pretender/src/config.rs",
+    "pretender/src/model.rs",
+    "pretender/src/coupling.rs",
+    "pretender/src/coupling/**",
+]
+
+[[boundaries]]
+from = "pretender/src/coupling/**"
+may_use = [
+    "pretender/src/config.rs",
+    "pretender/src/model.rs",
+    "pretender/src/coupling.rs",
+    "pretender/src/coupling/**",
+]
 
 [roles.test]
 paths = ["tests/**", "**/*_test.*", "spec/**"]

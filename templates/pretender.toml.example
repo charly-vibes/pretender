@@ -179,6 +179,18 @@ metrics   = ["eslint", "ruff", "clippy"]
 formats     = ["human", "sarif"]   # human | json | sarif | junit | markdown
 sarif_path  = "pretender.sarif"
 
+# ── Boundaries ──────────────────────────────────────────────────────
+#
+# Architecture boundaries: files matching `from` may import only from
+# the modules matched by `may_use` (plus their own module subtree).
+# Repeat the table to compose boundaries — a file matching several
+# `from` globs is governed by the union of their `may_use` sets.
+# Example: features may use core, but not each other.
+
+[[boundaries]]
+from    = "src/features/*"
+may_use = ["src/core/**"]
+
 # ── Mock patterns ───────────────────────────────────────────────────
 #
 # Custom mock/assertion library names to detect (beyond built-in

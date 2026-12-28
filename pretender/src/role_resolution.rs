@@ -13,9 +13,11 @@
 //! Detection machinery (config, globset, source-text coupling) is split out
 //! of `roles.rs` so that module keeps only the pure role and threshold
 //! tables; bodies moved verbatim to keep role assignment identical.
+use crate::config::glob_compile;
+use crate::config::glob_matches_path as matches_walker_relative;
 use crate::config::Config;
 use crate::roles::{heuristic_role, Role};
-use globset::{Glob, GlobMatcher};
+use globset::GlobMatcher;
 use std::path::Path;
 
 pub struct RoleDetector {
@@ -51,21 +53,9 @@ impl RoleDetector {
     }
 
     fn glob_role(&self, path: &Path) -> Option<Role> {
-        // Walking `.` (the full-repo gate default) yields `./`-prefixed
-        // entries, and explicit `./dir` arguments carry the same prefix;
-        // role globs are written walker-relative, so also try the
-        // stripped form — the same both-spellings contract as
-        // `super::collect`'s exclude matching (pretender-jg9y).
-        let walker_relative = path
-            .strip_prefix(".")
-            .ok()
-            .filter(|rest| !rest.as_os_str().is_empty());
         self.patterns
             .iter()
-            .filter(|pattern| {
-                pattern.matcher.is_match(path)
-                    || walker_relative.is_some_and(|rest| pattern.matcher.is_match(rest))
-            })
+            .filter(|pattern| matches_walker_relative(&pattern.matcher, path))
             .max_by_key(|pattern| pattern.specificity)
             .map(|pattern| pattern.role)
     }
@@ -85,7 +75,7 @@ fn add_patterns(
     for pattern in globs {
         patterns.push(RolePattern {
             role,
-            matcher: Glob::new(pattern)?.compile_matcher(),
+            matcher: glob_compile(pattern)?,
             specificity: pattern
                 .chars()
                 .filter(|c| !matches!(c, '*' | '?' | '[' | ']'))

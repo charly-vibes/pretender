@@ -18,7 +18,8 @@ use crate::check::gate::{
 use crate::cli::args::ReportFormat;
 use crate::cli::infra::{color_enabled, open_report_sink, persist_last_check_report};
 use crate::report::{
-    write_human_report, write_json_report, write_sarif_report, CheckReport, HumanOpts,
+    write_human_report, write_json_report, write_sarif_report, BoundariesPolicyGap, CheckReport,
+    HumanOpts,
 };
 use crate::CheckArgs;
 use anyhow::{Context, Result};
@@ -44,7 +45,7 @@ pub(super) fn write_outputs(
         verbose: args.report.show_all,
         color: args.report.output.is_none() && color_enabled(),
     };
-    warn_coupling_policy_gap(report);
+    warn_policy_gaps(report);
     write_check_report(sink, report, &ctx, lease_warning)?;
     if baseline_present && matches!(format, ReportFormat::Human) {
         write_gate_summary(sink, &baselined, current_ids, ctx.color)?;
@@ -52,10 +53,13 @@ pub(super) fn write_outputs(
     persist_and_decide(report, config, sink, &baselined)
 }
 
-/// Loud policy failure on stderr before any report (pretender-7ykn) —
-/// stdout stays a parseable report.
-fn warn_coupling_policy_gap(report: &CheckReport) {
+/// Loud policy failure on stderr before any report (pretender-7ykn,
+/// add-boundary-rule D5) — stdout stays a parseable report.
+fn warn_policy_gaps(report: &CheckReport) {
     if let Some(message) = &report.coupling_policy_gap {
+        eprintln!("error: {message}");
+    }
+    if let Some(message) = &report.boundaries_gap.boundaries_policy_gap {
         eprintln!("error: {message}");
     }
 }
@@ -75,7 +79,10 @@ fn empty_check_report() -> CheckReport {
         files: vec![],
         modules: Vec::new(),
         cycles: Vec::new(),
+        unresolved_imports: Vec::new(),
+        boundary_findings: Default::default(),
         coupling_policy_gap: None,
+        boundaries_gap: BoundariesPolicyGap::default(),
         test_findings: Vec::new(),
         history: None,
     }

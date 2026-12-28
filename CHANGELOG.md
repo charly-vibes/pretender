@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Architecture boundaries (`[[boundaries]]`, add-boundary-rule)** — new
+  config section: files matching a boundary's `from` glob may only import
+  modules in its `may_use` globs plus their own module subtree. Findings
+  fail gate mode like cycles and are never baseline-suppressible. The
+  unknown-import fail rule fails a boundary-scoped file on unresolved
+  imports that are new relative to the merge base (identity compared on
+  normalized import text, so formatting-only reflows pass); pre-existing
+  unresolved imports are reported as non-gating observations, and runs
+  without a merge base degrade to report-only with an explicit warning.
+  See `[[boundaries]]` in docs/src/configuration.md.
+
+### Changed
+
+- **Coupling counts shift with import resolution** — shared resolution
+  (pretender-psf5, below) changes which imports bind to real modules, so
+  coupling/import-cycle counts can move on existing repos. Refresh the gate
+  baseline (`pretender check --adopt`) and advisory leases after upgrading.
+
 ### Fixed
 
 - **Import resolution (pretender-psf5)** — coupling and import-cycle checks

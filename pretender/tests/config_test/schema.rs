@@ -117,7 +117,7 @@ fn parses_full_schema_execute_output_roles_and_validates() {
     );
     assert_eq!(config.execute.test_timeout_s, 300);
     assert_eq!(config.execute.test_time_unit, TimeUnit::Seconds);
-    assert_eq!(config.plugins.metrics, vec!["ruff", "eslint"]);
+    assert_eq!(config.boundaries.plugins.metrics, vec!["ruff", "eslint"]);
     assert_eq!(
         config.output.formats,
         vec![OutputFormat::Human, OutputFormat::Sarif]

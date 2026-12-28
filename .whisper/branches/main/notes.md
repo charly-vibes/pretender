@@ -191,3 +191,33 @@
 - 2026-11-27 [id:afk-batch-1] AFK batch wave: x078 (clojure callee capture anchor -> [smell_weights] reach ABC; golden regen; README pin), c60 (espectacular cargo runner + 4 contract bindings + tool_version 0.12.3), 6tyf (genesis-vibes 0.13.2), yn0j (beads-lint gate in ci/pre-commit/CI), srwr (mutation paths default .). PR #93 squash-merged 5fb6987; all five bd tickets closed; gh release chores #29-#51 closed; gh#89/#91 closed by earlier fix PRs; open gh issues now only #90 (design) + #30 (docs). Gates: just ci green, ah check 76/0, openspec strict valid.
 
 - 2026-11-27 [id:release-0130] v0.13.0 released end to end: PR #94 merged (changelog, version bump, fix-rust-params-capture archived, params-metric spec+contract synced), tag pushed, GH release published (7 assets), crates.io 0.13.0, homebrew/scoop taps auto-updated. Dep PRs #84/#85/#87 merged; #86 (toolchain 1.120) and #88 (quick-xml 0.42) still held-red. AFK queue drained - remaining ready tickets are all design-lane (vbe8 kaya adoption, 43iw, k33c, 31im, fqk, dj5, 2uv, uwz).
+- 2026-12-03T20:41:12Z [id:1a2e94090de853e52b4b86ee3e2630ae390f3218ec02a7498cb86ca1cbf37d4d] (#gh-issue-review-triage) Format: 1
+  Timestamp: 2026-12-03T20:41:00Z
+  Repo: charly-vibes/pretender (origin cv:charly-vibes/pretender.git, ssh alias "cv")
+  Branch: main
+  HEAD: 0af8bf2a (pushed; origin/main up to date; remote CI test green 11.7s)
+  Session: 01a23c7af2de734cbd69c04f3e748ec6
+  Task: GH issue review follow-through — triage open GH issues into prioritized bd tickets, apply issue-review fixes, file upstream hardcoded-URL bug.
+  
+  Objective: complete (2026-12-03 session). No work in flight; queue handed to bd.
+  
+  Current state:
+  - 9 open GH issues reviewed and grounded against HEAD; full findings delivered in-session.
+  - 8 bd tickets filed and prioritized: pretender-juxp P1 (close gh#105 — scp-remote feedback bug fixed in v0.14.0, runtime-verified); pretender-2e01 P2 afk (warn on unknown config keys); pretender-80ey P2 design (gh#102a comprehension-knob openspec proposal; meters in acceptance); pretender-qxku P2 design (gh#104 infra role + helper credit — anti-gaming conflict documented, must resolve design first); pretender-bs5w P3 design (gh#103 table-driven openspec; BLOCKED BY qxku); pretender-qfw4 P3 afk (gh#30 mutation-ownership docs, acceptance pinned to README.md); pretender-yhow P3 afk (genesis-vibes 0.15→0.16 bump, gh#97); pretender-dllq P4 afk (close gh#95/96 as superseded).
+  - Review fixes applied: dep qxku--blocks->bs5w; 7nzu estimate 90; 12 open tickets re-anchored at d0fa1e65; 4 stale pre-existing tickets re-validated by subagents: k33c VALID, fqk VALID (files -> external_plugin/loader.rs + parse.rs), 31im PARTIAL (spec premise corrected in notes: LCOM-HS requirement lives in unarchived openspec change add-coupling-and-cohesion-metrics, NOT deployed spec; defect itself re-verified), dj5 STALE_CONTENT -> now actionable (stable finding IDs + min_assertions scoping both landed; files -> history/ split module).
+  - Hardcoded-URL follow-up: pretender clean; genesis-vibes hardcodes https://github.com in feedback fallback (fallback.rs:99, mod.rs:235) — filed upstream genesis#18 against main 3a680da / 0.16.0, mirrored as pretender-sihr (external_ref genesis-18).
+  - Commits d0fa1e65, 60e3f90, eebae3a1, 0af8bf2 pushed; beads-lint green on each.
+  
+  Validation: just beads-lint exit 0 after every tracker mutation; remote CI test green post-push. Engineering gates (cargo test/just ci) not run — no source code changed this session; tickets only.
+  
+  Exact next action: none pending. Work queue lives in bd (`bd ready` — juxp P1 first). When genesis fixes #18, pick it up via the genesis pin bump (yhow/gh#97).
+  
+  Decisions/constraints/authorization limits:
+  - Pushes require explicit user authorization; granted this session for these four commits only — future pushes need renewed go.
+  - Rule-outcome/threshold changes require openspec proposals (80ey/qxku/bs5w are design/proposal tickets — never implement directly).
+  - Podras: never edit .podras/roadmap.toml; regenerate committed renders with `podras brief --write`, never hand-edit.
+  - GH issue conventions: plain titles, no labels (genesis); [bug]/[feature] title prefix, no labels (pretender).
+  
+  Unresolved findings/blockers: none. Claims: none in_progress (all tracker state mirrored into bd notes/metadata; bd is primary continuation source).
+  
+  References: upstream https://github.com/charly-vibes/genesis/issues/18 ; committed mirror .beads/issues.jsonl ; GH review bodies saved at local://gh-issue-bodies.md

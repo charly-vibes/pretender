@@ -56,7 +56,12 @@ pub(super) fn lease_diagnostic(mode: Mode) -> String {
 /// guidance are dated downgrades from the gate default; the drift detector
 /// forces a renewed, dated decision).
 fn fail_closed(report: &CheckReport, mode: Mode, advisory_until: Option<&str>) -> bool {
-    report.coupling_policy_gap.is_some() || lease_fail_closed(mode, advisory_until)
+    // (A configured-but-unevaluated coupling or boundary policy fails
+    // closed here — pretender-7ykn / add-boundary-rule D5 — before any
+    // mode softening.)
+    report.coupling_policy_gap.is_some()
+        || report.boundaries_gap.boundaries_policy_gap.is_some()
+        || lease_fail_closed(mode, advisory_until)
 }
 
 /// The gate verdict for a completed scan: failure on any lease violation or
@@ -89,22 +94,33 @@ fn has_error_diagnostics(report: &CheckReport) -> bool {
 /// Whether the scan holds any finding that gates in gate mode.
 fn has_gating_finding(report: &CheckReport, baselined: &HashSet<String>) -> bool {
     let has_skipped = has_error_diagnostics(report);
-    // gently-if4: a violation gates only when its stable finding ID is NOT in
-    // the adopted baseline (genuinely new). Baselined violations pass; the
-    // other gate categories (parse errors, coupling, cycles, test durations)
-    // have no stable per-violation IDs and always gate — fail-closed.
-    let has_violation = violation_findings(report)
-        .iter()
-        .any(|finding| !baselined.contains(&violation_finding_id(finding)));
+    let has_violation = has_new_violation(report, baselined);
     let has_coupling_violation = report
         .modules
         .iter()
         .any(|m| !m.coupling_violations.is_empty());
     let has_cycle = !report.cycles.is_empty();
+    // Boundaries are architecture rules, not debt you can file away: they
+    // never enter the baselined set and gate even when every violation ID is
+    // in pretender-baseline.json.
+    let has_boundary_violation = !report.boundary_findings.boundaries.is_empty();
     let has_duration_violation = !report.test_findings.is_empty();
-    // (A configured-but-unevaluated coupling policy fails earlier, in
-    // decide_exit_code — pretender-7ykn — before any mode softening.)
-    has_violation || has_skipped || has_coupling_violation || has_cycle || has_duration_violation
+    has_violation
+        || has_skipped
+        || has_coupling_violation
+        || has_cycle
+        || has_boundary_violation
+        || has_duration_violation
+}
+
+/// gently-if4: a violation gates only when its stable finding ID is NOT in
+/// the adopted baseline (genuinely new). Baselined violations pass; the
+/// other gate categories (parse errors, coupling, cycles, test durations)
+/// have no stable per-violation IDs and always gate — fail-closed.
+fn has_new_violation(report: &CheckReport, baselined: &HashSet<String>) -> bool {
+    violation_findings(report)
+        .iter()
+        .any(|finding| !baselined.contains(&violation_finding_id(finding)))
 }
 
 /// A metric violation as a stable finding: everything needed to derive the

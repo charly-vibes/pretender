@@ -94,6 +94,38 @@ fn run_git(root: &Path, args: &[&str]) -> Result<git::GitOutput> {
     Ok(git::run(root, EnvPolicy::Inherit, &full)?)
 }
 
+/// Raw content of `path` at `base_ref` (the `git show <base>:<path>`
+/// equivalent), for the boundary unknown-import rule's merge-base
+/// comparison. `path` is repo-root-relative or walker-relative.
+///
+/// `Ok(None)` when the path has no version at `base_ref` — a new file,
+/// whose imports are then all new — or when the base ref itself does not
+/// resolve (the caller degrades to report-only). Never panics on missing
+/// history; other git failures propagate.
+pub fn base_content(cwd: &Path, base_ref: &str, path: &Path) -> Result<Option<String>> {
+    let root = repo_root(cwd)?;
+    let rel = path.strip_prefix(&root).unwrap_or(path);
+    let rel = rel.display().to_string();
+    let rel = rel.strip_prefix("./").unwrap_or(&rel);
+    let spec = format!("{base_ref}:{rel}");
+    let out = match run_git(&root, &["show", &spec]) {
+        Ok(out) => out,
+        Err(err) if is_unknown_revision(&err) || missing_from_base(&err) => return Ok(None),
+        Err(err) => return Err(err).context("failed to read base content"),
+    };
+    Ok(Some(String::from_utf8_lossy(&out.stdout).into_owned()))
+}
+
+/// Exit 128 saying the path has no version at the requested ref: a new
+/// file (added after the base) or a directory spec — both mean "no base
+/// content" for the caller, not a git failure.
+fn missing_from_base(err: &anyhow::Error) -> bool {
+    err.downcast_ref::<GitError>().is_some_and(|git_err| {
+        matches!(git_err, GitError::Git { code: 128, stderr, .. }
+            if stderr.contains("does not exist in") || stderr.contains("exists on disk, but not in"))
+    })
+}
+
 /// Exit 128 complaining about an unknown or bad revision: an unborn branch
 /// (empty repo) or an unresolvable ref (the same trigger libgit2 reported
 /// as a failed revparse).

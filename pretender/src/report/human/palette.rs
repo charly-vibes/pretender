@@ -12,7 +12,7 @@
 use super::super::summary::Severity;
 
 /// Color codes and icons shared by one human-report rendering pass.
-pub(super) struct HumanPalette {
+pub(crate) struct HumanPalette {
     pub(super) red: &'static str,
     pub(super) yellow: &'static str,
     pub(super) green: &'static str,
@@ -31,7 +31,7 @@ fn color_or_empty(color: bool, code: &'static str) -> &'static str {
     }
 }
 
-pub(super) fn human_palette(color: bool, blocking: bool) -> HumanPalette {
+pub(crate) fn human_palette(color: bool, blocking: bool) -> HumanPalette {
     let red = color_or_empty(color, "\u{1b}[31m");
     let yellow = color_or_empty(color, "\u{1b}[33m");
     let green = color_or_empty(color, "\u{1b}[32m");
@@ -55,7 +55,7 @@ pub(super) fn human_palette(color: bool, blocking: bool) -> HumanPalette {
 /// The (icon, accent, reset) triple a file's severity renders with. Gate
 /// mode stains red findings with the hard-fail icon; advisory modes keep
 /// them yellow.
-pub(super) fn severity_marker(
+pub(crate) fn severity_marker(
     severity: Severity,
     palette: &HumanPalette,
     blocking: bool,

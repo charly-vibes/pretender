@@ -10,6 +10,7 @@
 use crate::config::CouplingThresholds;
 use std::collections::BTreeSet;
 
+pub mod boundaries;
 mod cycles;
 mod resolve;
 use crate::model::Module;

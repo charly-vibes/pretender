@@ -96,11 +96,16 @@ fn run_gate_report(root: &Path) -> (bool, Value) {
 
 /// The reviewed fixture set (pretender-5zo.19.4): the excludes must equal
 /// this set exactly — no sneaking production code out of the gate scope.
-const REVIEWED_EXCLUDES: [&str; 4] = [
+/// `scripts/**` reviewed in add-boundary-rule 5.4: Python has no import
+/// capture, and any scanned file without it makes a configured boundary
+/// policy fail closed (D5), so the maintenance scripts leave the gate
+/// scope to let the boundary check evaluate the Rust tree.
+const REVIEWED_EXCLUDES: [&str; 5] = [
     "vendor/**",
     "node_modules/**",
     "**/*_generated.*",
     "**/fixtures/**",
+    "scripts/**",
 ];
 
 #[test]

@@ -19,6 +19,7 @@
 //! The report data model moved here from the bin root in pretender-5zo.2.5
 //! (serde shapes untouched, so JSON output stays byte-identical).
 
+mod boundary;
 mod html;
 mod human;
 mod markdown;
@@ -31,6 +32,7 @@ use pretender::{external_plugin, history, model, test_report};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
 
+pub(crate) use boundary::{BoundariesPolicyGap, BoundaryFindings};
 pub(crate) use html::write_html_report;
 pub(crate) use human::{write_human_report, HumanOpts};
 pub(crate) use markdown::write_markdown_report;
@@ -46,6 +48,7 @@ pub(crate) fn write_json_report(
     let mut env = Envelope::success(version, version, kind, report, vec![], vec![]);
     apply_lease_warning(&mut env, lease_warning);
     apply_policy_warning(&mut env, report);
+    apply_boundaries_policy_warning(&mut env, report);
     serde_json::to_writer_pretty(&mut *sink, &env)?;
     writeln!(sink)?;
     Ok(())
@@ -82,9 +85,27 @@ fn apply_policy_warning<T: Serialize>(env: &mut Envelope<T>, report: &CheckRepor
 /// Remediation hint attached to the advisory-lease warning.
 const LEASE_REMEDIATION: &str = "set advisory_until or switch to mode=gate";
 
+/// Remediation hint attached to the unevaluated-boundaries policy warning.
+const BOUNDARY_REMEDIATION: &str =
+    "scan languages with import capture (Rust today) or remove the [[boundaries]] tables";
+
 /// Remediation hint attached to the unevaluated-coupling policy warning.
 const COUPLING_REMEDIATION: &str =
     "scan languages with import capture (Rust today) or remove the coupling limits";
+
+/// Add-boundary-rule D5: a configured-but-unevaluated boundary policy is a
+/// structured envelope warning so JSON consumers see why `ok` is false.
+fn apply_boundaries_policy_warning<T: Serialize>(env: &mut Envelope<T>, report: &CheckReport) {
+    if let Some(message) = &report.boundaries_gap.boundaries_policy_gap {
+        env.ok = false;
+        env.warnings.push(Warning {
+            rule_name: "boundary-policy".to_string(),
+            entity_id: None,
+            message: message.clone(),
+            suggested_remediation: Some(BOUNDARY_REMEDIATION.to_string()),
+        });
+    }
+}
 
 /// The finished check result: one report per `pretender check` run and
 /// the persisted shape of `.pretender/last-check.json`.
@@ -95,12 +116,29 @@ pub(crate) struct CheckReport {
     pub(crate) modules: Vec<ModuleReport>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) cycles: Vec<Vec<String>>,
+    /// Import edges coupling analysis could not resolve to a scanned file
+    /// (extern crates, missing targets), so they are not silently dropped.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) unresolved_imports: Vec<UnresolvedImportReport>,
+    /// `[[boundaries]]` findings and non-gating observations, grouped so
+    /// `CheckReport` stays within the excessive_fields cap; `#[serde(flatten)]`
+    /// keeps the serialized JSON byte-identical to the pre-grouping shape.
+    #[serde(flatten)]
+    pub(crate) boundary_findings: BoundaryFindings,
     /// Loud fail-closed policy failure (pretender-7ykn): Some(reason) when
     /// coupling/cycle limits are configured but cannot be evaluated — e.g.
     /// the scanned set contains a language with no import capture. Gate
     /// verdict: fails in every mode, never a silent green pass.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) coupling_policy_gap: Option<String>,
+    /// Fail-closed policy failure for boundaries (add-boundary-rule D5):
+    /// Some(reason) when `[[boundaries]]` tables are configured but cannot be
+    /// evaluated — e.g. the scanned set contains a language with no import
+    /// capture. Gate verdict: fails in every mode, never a silent green pass.
+    /// boundaries_policy_gap grouped out the same way; flatten keeps the
+    /// JSON key order (after `coupling_policy_gap`) byte-identical.
+    #[serde(flatten)]
+    pub(crate) boundaries_gap: BoundariesPolicyGap,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) test_findings: Vec<test_report::TestDurationFinding>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -175,11 +213,36 @@ pub(crate) struct ModuleReport {
     pub(crate) coupling_violations: Vec<CouplingViolationReport>,
 }
 
+/// One coupling-analysis import edge that resolved to no scanned file.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(crate) struct UnresolvedImportReport {
+    pub(crate) from: String,
+    pub(crate) target: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub(crate) struct CouplingViolationReport {
     pub(crate) metric: String,
     pub(crate) actual: f64,
     pub(crate) limit: f64,
+}
+
+/// One non-gating boundary observation: an unresolved import already
+/// present at the merge base (or reported without a base to compare).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(crate) struct BoundaryObservationReport {
+    pub(crate) from: String,
+    pub(crate) target: String,
+}
+
+/// One `[[boundaries]]` import violation: a governed file importing an
+/// in-project module outside its allowed set.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(crate) struct BoundaryViolationReport {
+    pub(crate) from: String,
+    pub(crate) target: String,
+    pub(crate) boundary: String,
+    pub(crate) hint: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

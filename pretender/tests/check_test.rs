@@ -22,6 +22,8 @@ mod common;
 // Explicit #[path]: integration-test crate roots resolve child modules
 // directory-relative in this toolchain, so the per-topic files under
 // tests/check_test/ must be pinned by path.
+#[path = "check_test/boundaries_test.rs"]
+mod boundaries_test;
 #[path = "check_test/config_test.rs"]
 mod config_test;
 #[path = "check_test/coupling_test.rs"]

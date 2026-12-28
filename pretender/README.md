@@ -44,7 +44,7 @@ pretender check <paths...> [flags]
 | `cyclomatic` | 1 + decision points | 10 |
 | `cognitive` | Nesting-weighted branch sum | 15 |
 | `abc` | √(A²+B²+C²) | 30 |
-| `function_lines` | end_line − start_line + 1 | 40 |
+| `function_lines` | end_line − start_line + 1 | 30 |
 | `file_lines` | Total lines in file | 400 |
 | `nesting_max` | Maximum control-flow depth | 3 |
 | `params` | Formal parameter count | 4 |
@@ -60,7 +60,7 @@ Python, Rust, Go, JavaScript, TypeScript, Java, Ruby, C, C++
 
 ```toml
 [pretender]
-mode = "tiered"          # guidance | tiered | gate
+mode = "tiered"          # guidance | tiered | gate (binary default: gate)
 languages = ["auto"]
 exclude = ["vendor/**", "node_modules/**", "**/*_generated.*"]
 

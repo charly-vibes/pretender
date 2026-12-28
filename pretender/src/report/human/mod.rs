@@ -29,7 +29,10 @@ pub(crate) struct HumanOpts<'a> {
     pub(crate) verbose: bool,
 }
 
-mod palette;
+mod boundaries;
+pub(crate) mod palette;
+
+pub(crate) use boundaries::write_human_boundaries;
 
 use self::palette::{human_palette, severity_marker, HumanPalette};
 
@@ -43,7 +46,8 @@ pub(crate) fn write_human_report(
     for file in &report.files {
         write_human_file(sink, file, opts, &palette)?;
     }
-    write_human_test_findings(sink, report, blocking, &palette)
+    write_human_test_findings(sink, report, blocking, &palette)?;
+    write_human_boundaries(sink, report, &palette)
 }
 
 fn write_human_file(

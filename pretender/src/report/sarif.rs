@@ -261,7 +261,10 @@ mod sarif_region_tests {
             files,
             modules: vec![],
             cycles: vec![],
+            unresolved_imports: vec![],
+            boundary_findings: Default::default(),
             coupling_policy_gap: None,
+            boundaries_gap: Default::default(),
             test_findings: vec![],
             history: None,
         }

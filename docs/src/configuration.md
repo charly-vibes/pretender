@@ -390,6 +390,66 @@ pretender assigns the first role that matches, checked in this priority order:
 
 ---
 
+## `[[boundaries]]`
+
+Architecture-boundary rules: files matching a boundary's `from` glob may only
+import modules matched by that boundary's `may_use` globs — plus the
+importing file's own module subtree (its directory and below), which is
+always allowed. Files matching no boundary are not evaluated; with no
+`[[boundaries]]` tables at all the check is a no-op. Currently evaluated for
+languages with import capture (Rust today).
+
+```toml
+# Features may use core, but never each other.
+[[boundaries]]
+from = "src/features/*"
+may_use = ["src/core/**"]
+```
+
+Globs are walker-relative path globs, like `paths` in `[roles.*]`. Use `**`
+for "everything below" (`src/core/**`) and `*` for one level
+(`src/features/*`); a file matching several `from` globs is governed by the
+union of their `may_use` sets. Each finding names the violating import, the
+owning boundary, and a fix hint (copy the needed part, or move it to the
+shared module if a third consumer needs it).
+
+### Unknown-import fail rule
+
+An import that resolves to no module in the scan is *unknown*. For a
+boundary-scoped file, an unknown import fails the gate **only when it is new
+relative to the merge base** (`--diff-base` / `--diff-only`):
+
+- **New unresolved import** — a boundary finding; the gate fails. Rewriting
+  an unresolved import (`use crate::a;` → `use crate::a::b;`) counts as new.
+- **Already unresolved at the merge base** — a non-failing *observation*
+  (`boundary_observations` in JSON output; never gate-failing).
+- **Formatting-only reflow** (`use crate::{a, b};` spread over lines or
+  reordered inside braces) keeps merge-base presence: observation, not a
+  re-failure. Presence is compared on normalized import text: whitespace and
+  brace grouping/order are ignored; path or symbol changes are not.
+- **No merge base** (a full scan or `--staged`) — the rule degrades to
+  report-only with an explicit warning on stderr: unresolved imports are
+  observations, not failures. Unknown never silently passes.
+
+Because a resolution change shifts which imports resolve, existing coupling
+counts can move when you first adopt this. Refresh your gate baseline
+(`pretender check --adopt`) and advisory leases after upgrading, and review
+the observation list once before relying on the gate.
+
+### Warnings
+
+`[[boundaries]]` configuration never rejects the run; problems are reported
+as warnings on stderr:
+
+- unknown keys inside a table are ignored;
+- two boundaries whose `from` globs overlap on a scanned file with divergent
+  `may_use` sets warn about the overlap;
+- a `from` glob matching no scanned file suggests the `**` form;
+- boundaries configured for a language without import capture fail closed
+  (`boundaries_policy_gap`) in every mode — never a silent green pass.
+
+---
+
 ## Test-duration check
 
 pretender can analyse per-test timing data from a JUnit XML report and flag
