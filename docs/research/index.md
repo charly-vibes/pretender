@@ -9,6 +9,7 @@
 - csharp-plugin/Artifact/research-2026-07-31-exploring-pretender-codebase-to-plan-genesis-v0-4 — .wai/projects/csharp-plugin/research/2026-07-31-exploring-pretender-codebase-to-plan-genesis-v0-4.md
 - language-registry/Artifact/handoffs-2026-11-25-session-end — .wai/projects/language-registry/handoffs/2026-11-25-session-end.md
 - language-registry/Artifact/research-2026-11-25-dispatch-surface — .wai/projects/language-registry/research/2026-11-25-dispatch-surface.md
+- pretender/Artifact/0a03a55 — 0a03a554fc929e31879119a6edfe3bff2f14c1eb
 - pretender/Artifact/0af8bf2 — 0af8bf2a2086fc72e897dbbe3c93c306dab48a78
 - pretender/Artifact/0b6b2db — 0b6b2dbb3b45ac64b11a3872810998a7446efb71
 - pretender/Artifact/0dafc0e — 0dafc0e6d41daaa8a2b7f91f3939e3f014434df7
@@ -45,6 +46,7 @@
 - pretender/Artifact/4e41137 — 4e41137198c00bc30ddba4ffbcd31b010af4d4e2
 - pretender/Artifact/520b033 — 520b0335f4679c5debcc360870b65b1bbe9d22a6
 - pretender/Artifact/5b848e9 — 5b848e9b496d1df40827b28481f0f1522f54f3bf
+- pretender/Artifact/5ea4842 — 5ea4842cf02044a678554b447940d624e3108375
 - pretender/Artifact/5fb6987 — 5fb698719804fd0687ebeb7c2f54d747825c6280
 - pretender/Artifact/60e3f90 — 60e3f90ac416fe80ee93ab5610db39673a0b49b3
 - pretender/Artifact/62264b8 — 62264b8d5942ceb2f15e11c1dab5ab7d8bdc4978
@@ -146,5 +148,5 @@
 - structural-clarity/Artifact/research-2026-11-27-red-evidence-recorded-above — .wai/projects/structural-clarity/research/2026-11-27-red-evidence-recorded-above.md
 - structural-clarity/Artifact/research-2026-11-27-ship-note-recorded — .wai/projects/structural-clarity/research/2026-11-27-ship-note-recorded.md
 
-_144 nodes from 164 events._
+_146 nodes from 166 events._
 <!-- kaya:end generated:orientation.research-map -->
