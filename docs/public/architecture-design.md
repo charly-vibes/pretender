@@ -75,6 +75,7 @@ Reader question: how is it structured and why
 - pretender/Artifact/83c12ec — 83c12ec8ac1ef5fd7db9e5bbdfd81ddac587347e
 - pretender/Artifact/84e2b0b — 84e2b0b165a02c1f124689e939d30b38cc4b55d2
 - pretender/Artifact/859fb55 — 859fb55b955ff60ce2977682932f4dc311384f70
+- pretender/Artifact/865ff78 — 865ff78af463d74e6dcba4cc6e9b8229af643cd4
 - pretender/Artifact/88b4555 — 88b455520fb070d4bdc55ccfd75562860bb2c508
 - pretender/Artifact/8929af6 — 8929af6daaa81ec5897cded24980a3db12c80ed6
 - pretender/Artifact/8959f4f — 8959f4f9c11fe189327cbfbf8a791ad0e0ad5b83
@@ -101,6 +102,7 @@ Reader question: how is it structured and why
 - pretender/Artifact/be13b72 — be13b72ff0dd4ee3432b58e0a80bab06e871f9c0
 - pretender/Artifact/be2704e — be2704ee3444b33267082e12ac6333f933a72347
 - pretender/Artifact/bee3add — bee3add15ea9687aaecbba953fabea108e02e08c
+- pretender/Artifact/c442a42 — c442a4255e15a82e87429f21e986883ab31d93f9
 - pretender/Artifact/c4b01d7 — c4b01d778d8e90e827e32f79099764bffb27ba50
 - pretender/Artifact/c84cb87 — c84cb87649f3e997034fcbc6cfc651c063b68508
 - pretender/Artifact/c9e89e0 — c9e89e0e710f4dfeaacb689e84ad0c55209a7996
@@ -119,6 +121,7 @@ Reader question: how is it structured and why
 - pretender/Artifact/dfa5701 — dfa5701d35cce23ccb7a34a13216d79f010b2808
 - pretender/Artifact/e00ff90 — e00ff90765342eaa6cccef9ad4b1d61541a1063d
 - pretender/Artifact/e09cad1 — e09cad1f6fff22b91541f4c1380eb543d5481493
+- pretender/Artifact/e20f3ed — e20f3edb658d13c12a0300cc5e664d06df14a663
 - pretender/Artifact/e4cc3a7 — e4cc3a7ec42bb035cc07a7b51c2bad32269ad152
 - pretender/Artifact/e8b30dc — e8b30dcffcbe83982c21e2ffb8bcc6eb4de615b0
 - pretender/Artifact/e96f2ae — e96f2aef9689051081524e0479156c2ebf7d2abf
@@ -154,6 +157,6 @@ Reader question: how is it structured and why
 - structural-clarity/Artifact/research-2026-11-27-red-evidence-recorded-above — .wai/projects/structural-clarity/research/2026-11-27-red-evidence-recorded-above.md
 - structural-clarity/Artifact/research-2026-11-27-ship-note-recorded — .wai/projects/structural-clarity/research/2026-11-27-ship-note-recorded.md
 
-_146 nodes from 166 events._
+_149 nodes from 169 events._
 
 <!-- kaya:end generated:publication.product.architecture-design -->
